@@ -1,0 +1,166 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\V}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}\newcommand{\bk}[2]{\langle #1,#2\rangle}
+\hypersetup{pdftitle={Ancilla-stable positivity of centred quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Ancilla-stable positivity of centred quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} A sum of several noncommuting order-$p$ costs can have nonnegative centred cost on all states even when each summand is negative on some pure pair. Finite unitary averaging gives such examples for every $p>2$. We characterize the sums whose sign remains nonnegative after adjoining any idle ancillary system. They are precisely the costs representable as finite sums of quadratic costs. For a $d$-level system it suffices to test pure states with an ancilla of dimension $d-1$. Every step in the hierarchy of pure-state tests is strict, already for a fixed exponent $p>2$. A three-level example gives the exact gap between unassisted and assisted tests.
+
+\smallskip\noindent\textit{Keywords.} Quantum optimal transport, centred costs, purification, ancillary systems, traceless Hermitian operators.
+
+\section{How much can a pure-state test see?}
+Take an observable with levels $-1,0,1$ and charge $|\lambda-\mu|^p$ for transport between levels. When $p>2$, the middle level and an equal superposition of the two outer levels give a negative centred cost. Can the failure disappear when we add several individually failing observables measured in different bases? This is the existence question raised in the open problems of \cite{anon}. We give a positive answer even for mixed states. Another way to probe the resulting sign is to leave the measuring apparatus alone and entangle the input with a system on which it does nothing. This second test has an exact threshold, and it can see a failure that escapes every pure-state test on the original system.
+
+Let $H=\C^d$, $d\geq2$, and let $\overline H$ be its conjugate space. For a self-adjoint $A$ put
+\[
+ \Delta_A=A\otimes I-I\otimes\overline A,\qquad G_p(A)=|\Delta_A|^p
+ \quad(p>0).
+\]
+Our costs are finite sums $C=\sum_j G_{p_j}(A_j)$ with possibly different positive orders. Positive weights may be absorbed into the observables. A coupling of states $\rho,\sigma$ is a density operator on $H\otimes\overline H$ with marginals $\sigma$ and $\overline\rho$. Write $L_C(\rho,\sigma)$ for the minimum of the expectation of $C$ over these couplings, and set
+\[
+ S_C(\rho,\sigma)=L_C(\rho,\sigma)
+             -\tfrac12L_C(\rho,\rho)-\tfrac12L_C(\sigma,\sigma).
+\]
+All these quantities are finite. This is the channel-based transport convention of De Palma and Trevisan \cite{dpt,bptv}. The positive quadratic cone $\mathcal C_2$ consists of finite sums $G_2(B_j)$ with $B_j$ self-adjoint. Its elements have $S_C\geq0$ on all pairs \cite[Thm.~1 and Cor.~1]{dpt}.
+
+For an auxiliary space $\C^s$, write $C^{[s]}=\sum_jG_{p_j}(A_j\otimes I_s)$. After a fixed permutation of tensor factors this is $C\otimes I_{s^2}$, so the amplification depends only on the cost. We call the sign \emph{ancilla-stable} if $S_{C^{[s]}}\geq0$ on every pair of states for every $s\geq1$. We refer to a \emph{level-$s$ pure test} when the two states on $H\otimes\C^s$ are pure.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The sign of $C$ is ancilla-stable.
+\item Every level-$(d-1)$ pure test is nonnegative.
+\item The real quadratic form $q_C$ given in \eqref{eq:q} is positive semidefinite on the traceless Hermitian matrices.
+\item $C$ belongs to $\mathcal C_2$.
+\end{enumerate}
+More precisely, for every $s$ a level-$s$ pure test detects a negative value exactly when $q_C(X)<0$ for some traceless Hermitian $X$ having at most $s$ positive and at most $s$ negative eigenvalues, counted with multiplicity.
+\end{theorem}
+
+Section~\ref{sec:sharp} constructs, for each $s<d-1$, a cost of a single prescribed order $p>2$ that passes level $s$ and fails level $s+1$. Section~\ref{sec:avg} constructs noncommuting observables whose individual failures cancel on all mixed states. These results answer the cancellation question in \cite{anon} and classify the ancilla-stable version of its sign problem. The classification using only mixed states of the original system remains a separate question.
+
+\section{A signed form for an observable cost}
+Let $\V=\{X=X^*,\ \tr X=0\}$ with real inner product $\bk{X}{Y}=\tr(XY)$. Use distinct eigenvalues in each decomposition $A_j=\sum_i\lambda_{ji}E_{ji}$. For $X\in\V$ define
+\begin{equation}\label{eq:q}
+ q_C(X)=-\frac12\sum_{j,i,l}|\lambda_{ji}-\lambda_{jl}|^{p_j}
+                             \tr(E_{ji}X)\tr(E_{jl}X).
+\end{equation}
+In fact $q_C(X)=-\tfrac12\tr(C(X\otimes\overline X))$. It is therefore intrinsic even when $C$ has more than one observable presentation. Denote its symmetric operator on $\V$ by $M_C$.
+
+\begin{lemma}\label{cone}
+Every cost under consideration is a real linear combination of quadratic costs. On this real span $C\mapsto M_C$ is injective, and $C\in\mathcal C_2$ exactly when $M_C\geq0$.
+\end{lemma}
+\begin{proof}
+First consider one observable with spectral projections $E_1,\ldots,E_n$. Its spectral block array $D_{il}=|\lambda_i-\lambda_l|^p$ is symmetric and hollow. With $J=I-\mathbf1\mathbf1^\mathsf T/n$, set $K=-JDJ/2$. Direct expansion gives $D_{il}=K_{ii}+K_{ll}-2K_{il}$. The real spectral decomposition of $K$ writes $K_{il}=\sum_r\epsilon_r b_{ri}b_{rl}$ with signs $\epsilon_r=\pm1$. Consequently
+\[
+     G_p(A)=\sum_r\epsilon_r G_2\!\left(\sum_i b_{ri}E_i\right).
+\]
+For a self-adjoint $B$ let $B^\circ=B-\tr(B)I/d$. For $X\in\V$ a direct expansion of $\Delta_B^2$ gives $q_{G_2(B)}(X)=\bk{B^\circ}{X}^2$.
+
+Choose a real orthonormal basis $F_1,\ldots,F_{d^2-1}$ of $\V$. If $M$ is a real symmetric matrix in this basis, define
+\[
+ \Gamma(M)=\tfrac12\sum_{\alpha,\beta}M_{\alpha\beta}
+   \bigl(\Delta_{F_\alpha}\Delta_{F_\beta}+
+         \Delta_{F_\beta}\Delta_{F_\alpha}\bigr).
+\]
+For the coordinate column $b$ of $B^\circ$, $\Gamma(bb^\mathsf T)=G_2(B)$. The signed representation gives $\Gamma(M_C)=C$ by linearity. Conversely, the real spectral decomposition of $M$ and the quadratic formula for $q_{G_2(B)}$ give $M_{\Gamma(M)}=M$. A positive semidefinite $M$ factors as a sum of $bb^\mathsf T$ with positive signs. This proves all claims.
+\end{proof}
+
+The positive frame correspondence between quadratic costs and traceless observables was developed by Bunth \cite[Sect.~4]{bunth}. Lemma~\ref{cone} uses its real linear extension. The new sign test enters through the geometry of the differences of reduced states.
+
+\section{Purification and inertia}
+\begin{lemma}\label{inertia}
+Let $P,Q$ be pure states on $H\otimes\C^s$ and write $\rho,\sigma$ for their reduced states on $H$. Then
+\[
+                   S_{C^{[s]}}(P,Q)=q_C(\rho-\sigma).
+\]
+The positive multiples of nonzero differences obtainable this way are precisely the nonzero $X\in\V$ satisfying $n_+(X),n_-(X)\leq s$, where $n_\pm$ count positive and negative eigenvalues.
+\end{lemma}
+\begin{proof}
+A coupling with pure marginals must be their product: its support lies in the tensor product of their support lines. The same holds for the two self-couplings in the centring. In the $j$th observable the outcome probabilities in $P$ and $Q$ are respectively $\tr(E_{ji}\rho)$ and $\tr(E_{ji}\sigma)$. Expanding the cross product and the two self-products against the symmetric array $|\lambda_{ji}-\lambda_{jl}|^{p_j}$ gives \eqref{eq:q}.
+
+A partial trace of a pure state over $\C^s$ has rank at most $s$ by Schmidt decomposition, and every state of rank at most $s$ is obtained this way by purifying its spectral decomposition. The positive spectral subspace of $\rho-\sigma$ intersects $\ker\rho$ trivially, hence has dimension at most $\operatorname{rank}\rho$. The negative subspace has dimension at most $\operatorname{rank}\sigma$. Conversely decompose $X=X_+-X_-$ into its positive and negative parts. If $X\ne0$, then $t=\tr X_+=\tr X_->0$. Both $X_+/t$ and $X_-/t$ are states of rank at most $s$ and admit the required purifications. Their difference is $X/t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every nonzero traceless Hermitian matrix has positive and negative spectrum, and each inertia count is at most $d-1$. Lemma~\ref{inertia} proves the precise statement and the implication from condition 2 to condition 3. Lemma~\ref{cone} gives the equivalence of conditions 3 and 4. A positive quadratic representation amplifies to a positive quadratic representation on every $H\otimes\C^s$. Nonnegativity for quadratic transport gives condition 1. By definition condition 1 implies condition 2.
+\end{proof}
+
+\section{A sharp hierarchy of ancillary dimensions}\label{sec:sharp}
+\begin{theorem}\label{sharp}
+Fix $d\geq3$, $p>2$ and $1\leq s\leq d-2$. Some finite sum $C=\sum_jG_p(A_j)$ on $\C^d$ passes every level-$s$ pure test and fails a level-$(s+1)$ pure test. One observable with three spectral values, together with positive multiples of projection costs, suffices.
+\end{theorem}
+\begin{proof}
+Put $t=s+1$ and $V=\diag(t,-1,\ldots,-1,0,\ldots,0)$, with exactly $t$ entries equal to $-1$. Its line misses the compact set $K_s$ of unit vectors $X\in\V$ with $n_\pm(X)\leq s$. Compactness follows from continuity of ordered eigenvalues. We construct a cost whose form is negative at $V$, then add a cost that vanishes on $\R V$ and is strictly positive everywhere else.
+
+Let $A$ be diagonal, zero on the positive eigenspace and on the kernel of $V$. Of the $t$ remaining coordinates, give one the value $-a$ and all the others the value $b$, where $a=t-1$ and $b=1$. The signed spectral weights of $V/t$ put mass $1$ at $0$, mass $-r$ at $-a$ and mass $-(1-r)$ at $b$, with $r=b/(a+b)=1/t$. The form of this cost is
+\[
+ q_{G_p(A)}(V/t)
+ =r a^p+(1-r)b^p-r(1-r)(a+b)^p
+ =\frac{ab}{a+b}\bigl[a^{p-1}+b^{p-1}-(a+b)^{p-1}\bigr]<0.
+\]
+Strictness uses $p-1>1$ and $a,b>0$.
+
+For a unit vector $z$ write $P_z$ for its rank-one projection. The functions $X\mapsto\tr(P_z X)$ for which $z^*Vz=0$ have common kernel $\R V$ on $\V$. To see this, suppose that $z^*Xz=0$ on the null cone of $V$. Its restriction to $\ker V$ is zero by polarization. For each null vector $z$ in the first $t+1$ coordinates and each $w\in\ker V$, all $z+c w$ are null, for $c\in\C$. Varying $c$ shows $z^*Xw=0$. Those $z$ span the first $t+1$ coordinates, since they include $(1,\sqrt t\,u)$ and $(1,-\sqrt t\,u)$ for every unit $u\in\C^t$. Thus the cross block with $\ker V$ is zero. In the remaining block write $X$ as a scalar $x$, an off-diagonal column, and a Hermitian $t$-by-$t$ block $B$. Varying the phase of $u$ in $(1,\sqrt t\,u)$ kills the column and gives $x+t\,u^*Bu=0$ for every unit $u$. Hence $B=-xI/t$ and $X$ is a multiple of $V$.
+
+Finite-dimensionality now supplies finitely many null vectors $z_j$ with the same common kernel. Their projections satisfy $G_p(P_{z_j})=G_2(P_{z_j})$ because every spectral gap has absolute value $0$ or $1$. The form $R(X)=\sum_j(\tr(P_{z_j}X))^2$ vanishes at $V$ and has a positive minimum on $K_s$. Add a sufficiently large positive multiple of these projection costs to $G_p(A)$. The resulting form is positive on $K_s$ and remains negative at $V$. Since $n_+(V)=1$ and $n_-(V)=s+1$, Lemma~\ref{inertia} proves both assertions.
+\end{proof}
+
+\section{When individually failing observables cancel}\label{sec:avg}
+Let $W=\Gamma(\Id_{\V})$. For any nonzero cost $C$ under consideration, finite unitary averaging produces a positive multiple of $W$.
+
+\begin{proposition}\label{twirl}
+There are unitaries $U_j$ and positive weights $w_j$ with $\sum_jw_j=1$ such that
+\[
+  \sum_j w_j(U_j\otimes\overline U_j) C (U_j\otimes\overline U_j)^*
+       =\frac{\tr_{\V}(M_C)}{d^2-1}\,W,\qquad \tr_{\V}(M_C)>0.
+\]
+For $p>2$ and any observable with at least three different eigenvalues, taking $C=G_p(A)$ gives finitely many individually failing observables whose sum has ancilla-stable sign.
+\end{proposition}
+\begin{proof}
+Conjugating $C$ by $U\otimes\overline U$ conjugates its form operator by the orthogonal action $X\mapsto UXU^*$ on $\V$. This real representation is irreducible. Indeed, any nonzero invariant real subspace contains a nonscalar diagonal matrix by unitary diagonalization. Subtracting a permutation of two unequal entries gives a nonzero multiple of $E_{ii}-E_{jj}$. Permutations and unitary conjugations of these differences span all traceless Hermitian matrices, by diagonalizing each one.
+
+The normalized Haar mean of the conjugates of $M_C$ is symmetric and commutes with the action, so each of its eigenspaces is invariant and the mean is scalar. Taking its real trace gives the coefficient in the formula. The orbit is compact in finite dimension, hence its convex hull is compact by Carathéodory's theorem and contains the mean. This supplies a finite positive combination after dropping any zero weights. For a traceless $B$, the tensor-space trace of $G_2(B)$ is $2d\,\tr(B^2)$. Using the signed expansion from Lemma~\ref{cone} gives $\tr_{H\otimes\overline H} C=2d\,\tr_{\V}(M_C)$. The left side is positive for a nonzero positive cost.
+
+For every three spectral values, the signed weights in the proof of Theorem~\ref{sharp}, with $r=b/(a+b)$ for the two gaps $a,b$, give a negative pure pair on $H$: take a middle eigenvector and the superposition with outer-level probabilities $r,1-r$. This is also the finite-spectral obstruction of \cite[Thm.~5.2]{anon}. Unitary conjugation and positive rescaling preserve an individual negative witness. The sum is a positive multiple of $W$, which belongs to $\mathcal C_2$. The observables in such a sum cannot all commute: simultaneous diagonalization would make their forms vanish on every Hermitian matrix with zero diagonal in that basis, whereas $q_W(X)=\tr(X^2)$.
+\end{proof}
+
+\section{Exact thresholds for three levels}
+Take $d=3$, $A=\diag(-1,0,1)$ and $p>2$. Write $\beta=(2^p-4)/6$. For $c\geq0$ consider $C_c=G_p(A)+cW$. Each $C_c$ is itself a finite sum of order-$p$ costs: apply Proposition~\ref{twirl} to a rank-one projection, for which orders $p$ and $2$ agree.
+
+\begin{theorem}\label{three}
+The level-one pure tests for $C_c$ are all nonnegative exactly when $c\geq 3\beta/4$. Its sign is ancilla-stable exactly when $c\geq\beta$. For $3\beta/4\leq c<\beta$, a pair of pure states with a two-dimensional ancilla witnesses the negative sign.
+\end{theorem}
+\begin{proof}
+The form of $G_p(A)$ vanishes on off-diagonal matrices, and on the traceless diagonal plane it has the orthonormal eigendirections
+\[
+    V_0=\diag(1,-2,1)/\sqrt6,\qquad
+    V_1=\diag(1,0,-1)/\sqrt2 .
+\]
+Inserting the three gaps $1,1,2$ into \eqref{eq:q} gives their eigenvalues $-\beta$ and $2^{p-1}$, respectively. Thus $\min_{\|X\|_2=1}q_{G_p(A)}(X)=-\beta$, where $\|X\|_2^2=\tr(X^2)$. The inertia of $V_0$ is $(2,1)$.
+
+A unit traceless Hermitian matrix admissible at level one has the form $X=(P_u-P_v)/\sqrt2$ for orthonormal $u,v$. The largest possible $|\bk{V_0}{X}|$ is bounded by the spread of the eigenvalues of $V_0$ divided by $\sqrt2$, namely $\sqrt3/2$. Therefore $q_{G_p(A)}(X)\geq-3\beta/4$. Equality is attained by $u=(e_1+e_3)/\sqrt2$ and $v=e_2$. These choices attain the extremal spread and give $\bk{V_1}{X}=0$. Adding $cW$ shifts every unit Rayleigh quotient by $c$. Theorem~\ref{main} and Lemma~\ref{inertia} give the assertions.
+\end{proof}
+
+For $p=3$ the two thresholds are $1/2$ and $2/3$. For example $c=3/5$ passes every unassisted pure test strictly on distinct pairs. To see the failure directly, compare the purifications of $(P_{e_1}+P_{e_3})/2$ and $P_{e_2}$. Their reduced difference is $\sqrt6 V_0/2$, and their centred cost is $(3/2)(3/5-2/3)=-1/10$.
+
+\paragraph{Acknowledgement.} Astra assisted with the purification argument, the sharpness constructions, literature checks and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincaré \textbf{22} (2021), 3199--3234, \href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
+\bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
+\bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, Theorem~5.2 and \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 2}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
+\bibitem{bunth} G. Bunth, \emph{Wigner symmetries single out symmetric Wasserstein distances in all finite dimensions}, Sect.~4, \href{https://arxiv.org/abs/2607.08298}{arXiv:2607.08298}.
+\end{thebibliography}
+\end{document}
