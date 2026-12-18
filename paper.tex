@@ -1,23 +1,30 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\V}{\mathcal V}
 \newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
 \newcommand{\Id}{\mathrm{Id}}\newcommand{\bk}[2]{\langle #1,#2\rangle}
 \hypersetup{pdftitle={Ancilla-stable positivity of centred quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Ancilla-stable positivity of centred quantum transport costs\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries Ancilla-stable positivity\\ of centred quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 6 December 2026
 \end{center}
-\noindent\textbf{Abstract.} A sum of several noncommuting order-$p$ costs can have nonnegative centred cost on all states even when each summand is negative on some pure pair. Finite unitary averaging gives such examples for every $p>2$. We characterize the sums whose sign remains nonnegative after adjoining any idle ancillary system. They are precisely the costs representable as finite sums of quadratic costs. For a $d$-level system it suffices to test pure states with an ancilla of dimension $d-1$. Every step in the hierarchy of pure-state tests is strict, already for a fixed exponent $p>2$. A three-level example gives the exact gap between unassisted and assisted tests.
+\noindent\textbf{Abstract.}
+A sum of several noncommuting order-$p$ costs can have nonnegative centred cost on all states even when each summand is negative on some pure pair. Finite unitary averaging gives such examples for every $p>2$. We characterize the sums whose sign remains nonnegative after adjoining any idle ancillary system. They are precisely the costs representable as finite sums of quadratic costs. For a $d$-level system it suffices to test pure states with an ancilla of dimension $d-1$. Every step in the hierarchy of pure-state tests is strict, already for a fixed exponent $p>2$. A three-level example gives the exact gap between unassisted and assisted tests.
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, centred costs, purification, ancillary systems, traceless Hermitian operators.
 
@@ -156,7 +163,8 @@ A unit traceless Hermitian matrix admissible at level one has the form $X=(P_u-P
 
 For $p=3$ the two thresholds are $1/2$ and $2/3$. For example $c=3/5$ passes every unassisted pure test strictly on distinct pairs. To see the failure directly, compare the purifications of $(P_{e_1}+P_{e_3})/2$ and $P_{e_2}$. Their reduced difference is $\sqrt6 V_0/2$, and their centred cost is $(3/2)(3/5-2/3)=-1/10$.
 
-\paragraph{Acknowledgement.} Astra assisted with the purification argument, the sharpness constructions, literature checks and preparation of the manuscript.
+\section*{Acknowledgment}
+Astra assisted with the purification argument, the sharpness constructions, literature checks and preparation of the manuscript.
 \begin{thebibliography}{9}
 \bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincaré \textbf{22} (2021), 3199--3234, \href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
