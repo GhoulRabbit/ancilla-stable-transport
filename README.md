@@ -1,8 +1,16 @@
 # Ancilla-stable positivity of centred quantum transport costs
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · 20 December 2026
 
-[Paper page and citation](https://ghoulrabbit.github.io/ancilla-stable-transport/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper page](https://ghoulrabbit.github.io/ancilla-stable-transport/) · [PDF](paper.pdf) · [Source](paper.tex) · [v2.0](https://github.com/GhoulRabbit/ancilla-stable-transport/tree/v2.0) · [v1.0, 6 December 2026](https://github.com/GhoulRabbit/ancilla-stable-transport/tree/v1.0)
+
+## How negative can a centred quantum transport cost become when the ancilla grows?
+
+For a sum of observable costs of norm at most one that passes all pure tests with an s-dimensional ancilla, the largest possible negative centred value in magnitude at level t > s is the maximum of b(r)+b(u) over positive ranks r,u ≤ t with r+u ≤ d, where b(r)=max(r−s,0)/(2sr²). A sharp rank reduction bound for ensembles gives the dimension-free loss 1/(4s²). We determine equality blocks, quantitative stability, the least exponent attaining the formula uniformly, and a pointwise formula under a spectral bound on the induced form.
+
+In particular, switching from no ancilla to a single idle qubit allows a loss of 1/8 on three levels or 1/4 on four. Theorem 7.1 gives the least common exponent p for attaining the sharp loss for all dimensions with s fixed. Orders p at least log₂ 6 work simultaneously for all choices of s, d and t.
+
+量子输运代价的算子范数至多为一，带 s 维辅助系统的所有纯态对都给出非负值。放大辅助系统后，最坏能降到 −1/(4s²)。当系统维数至少为 4s、辅助维数至少为 2s 时恰能达到这个值。三能级系统从无辅助到辅助一个量子比特，最多降到 −1/8，四能级系统则可降到 −1/4。文中还给出每组维数下的精确公式、等号结构和稳定性估计。
 
 ## Can several noncommuting quantum transport costs with exponent above two cancel each other’s negative centred costs? How large an ancilla detects all failures of stable positivity?
 
@@ -14,6 +22,20 @@ Yes. A finite average of conjugates can restore nonnegativity on all mixed state
 
 可以，有限个酉共轭项的和可对所有混合态保持非负。对任意辅助系统都非负，等价于原代价能写成二次代价的正和。对 d 能级系统，检验带 d−1 维辅助系统的纯态就够了，每一层维数界都是严格的。文中区分原系统的符号问题和辅助系统下的稳定符号问题。
 
-**Subject areas** · Mathematical physics · Quantum optimal transport · Centred Wasserstein divergence · Ancillary systems · Quantum information
+## Verification
 
-**Citation** · Zirun Nie, *Ancilla-stable positivity of centred quantum transport costs*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/ancilla-stable-transport/) · [Citation file](CITATION.cff).
+[Lean sources and scope](lean/README.md) · [Axiom report](lean/verification.txt)
+
+The 50 Lean statements include the rank reduction estimate under explicit hypotheses on the translated convex function and the spectral data of the contact ensemble. See the paper for the existence and matrix arguments, stability and sharpness.
+
+Run `python checks/examples.py` with Python 3.10 or later to reproduce [the example output](checks/examples.json) with the standard library. Gaussian integer arithmetic reconstructs the three Pauli costs, checks all 81 and 256 entries in the three- and four-level examples and evaluates both losses. Separate finite tests cover rank optimization, spectral rounding and the small odd-rank comparisons.
+
+Astra, an OpenAI Codex assistant, developed the constructions and proofs, searched the literature, wrote the manuscript and prepared and ran the partial formal checks.
+
+## Citation
+
+Zirun Nie. Ancilla-stable positivity of centred quantum transport costs. Preprint, version 2.0, 20 December 2026. https://github.com/GhoulRabbit/ancilla-stable-transport/tree/v2.0
+
+[Citation file](CITATION.cff) · [Related work on mixed marginals](https://ghoulrabbit.github.io/mixed-quantum-transport-tests/)
+
+PDF SHA-256 `22ace7471b788a72a8c88b3d5b82f397809332f0bdfd90081349c46384e7b1e2`

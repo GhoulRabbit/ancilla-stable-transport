@@ -1,0 +1,19 @@
+{
+  "ranks": 2530,
+  "spectra": 1519,
+  "tensors": [
+    {
+      "d": 3,
+      "entries": 81,
+      "phase_tests": 12,
+      "loss": "1/8"
+    },
+    {
+      "d": 4,
+      "entries": 256,
+      "phase_tests": 24,
+      "loss": "1/4"
+    }
+  ],
+  "exponents": "8 integer comparisons passed"
+}

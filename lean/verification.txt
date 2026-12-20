@@ -1,0 +1,67 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+AncillaProof/Contact.lean  SHA-256 74d604574b8b5e29648ecb0b99b67f456d538454e7e42dbb226ec902419cd142
+AncillaProof/Cut.lean  SHA-256 87e9d4f9f46347a7fe3bcfb44ce615cb416eac5101c002a38b64f5c88c430b17
+AncillaProof/Rotation.lean  SHA-256 86632ec6acea8febfc3a1592a0d32287a1811d112e15401c1bd2e9760e5a07bc
+AncillaProof/RankBound.lean  SHA-256 7ea870b5d0f5e039f998193c8fcde8c840a6d6fa91b9775b478741f0176beca5
+AncillaProof/Bounds.lean  SHA-256 7d7d173b9c2d4e2c9b4eec142039fade8f8902bef672c41eb2a42923c564bd90
+AncillaProof/Spectral.lean  SHA-256 561c9c0bf591ae15f58271c508be884b024a15c4bdfb951301a43237a7b742b6
+AncillaProof/Order.lean  SHA-256 70d36810b44230e73932a73659835bee6f3b5e6fc0f6a4b681ad864af202f4d8
+AncillaProof/Chain.lean  SHA-256 72e2dae790e3f7ae88db89e3c7232586d60f553d570f764a78a3ea3118ca93b5
+AncillaProof.lean  SHA-256 45f026ec56a0f560a6756401a5a09988053469b54f11dce6643f4e22a4abd9e4
+
+Ancilla.firstCoeff  [Classical.choice, Quot.sound, propext]
+Ancilla.quad_smul  [Classical.choice, Quot.sound, propext]
+Ancilla.roof_contact  [Classical.choice, Quot.sound, propext]
+Ancilla.contact_all  [Classical.choice, Quot.sound, propext]
+Ancilla.centered_sum  [Classical.choice, Quot.sound, propext]
+Ancilla.two_roundings  [Classical.choice, Quot.sound, propext]
+Ancilla.average_gradient  [Classical.choice, Quot.sound, propext]
+Ancilla.dirichlet  [Classical.choice, Quot.sound, propext]
+Ancilla.restrict_cut  [Classical.choice, Quot.sound, propext]
+Ancilla.cut  [Classical.choice, Quot.sound, propext]
+Ancilla.expansion  [Classical.choice, Quot.sound, propext]
+Ancilla.signs_pair  [Classical.choice, Quot.sound, propext]
+Ancilla.one_sided  [Classical.choice, Quot.sound, propext]
+Ancilla.stationary  [Classical.choice, Quot.sound, propext]
+Ancilla.rotation  [Classical.choice, Quot.sound, propext]
+Ancilla.reciprocal_gap  [Classical.choice, Quot.sound, propext]
+Ancilla.reciprocal  [Classical.choice, Quot.sound, propext]
+Ancilla.reciprocal_rigid  [Classical.choice, Quot.sound, propext]
+Ancilla.sum_phase  [Classical.choice, Quot.sound, propext]
+Ancilla.aggregate  [Classical.choice, Quot.sound, propext]
+Ancilla.atom  [Classical.choice, Quot.sound, propext]
+Ancilla.b_nonneg  [Classical.choice, Quot.sound, propext]
+Ancilla.b_peak  [Classical.choice, Quot.sound, propext]
+Ancilla.b_max  [Classical.choice, Quot.sound, propext]
+Ancilla.b_increasing  [Classical.choice, Quot.sound, propext]
+Ancilla.b_decreasing  [Classical.choice, Quot.sound, propext]
+Ancilla.b_balance  [Classical.choice, Quot.sound, propext]
+Ancilla.uniform_two  [Classical.choice, Quot.sound, propext]
+Ancilla.scale_witness  [Classical.choice, Quot.sound, propext]
+Ancilla.face_bound  [Classical.choice, Quot.sound, propext]
+Ancilla.subset_mean  [Classical.choice, Quot.sound, propext]
+Ancilla.fixed_height  [Classical.choice, Quot.sound, propext]
+Ancilla.tail_gain  [Classical.choice, Quot.sound, propext]
+Ancilla.tail_cauchy  [Classical.choice, Quot.sound, propext]
+Ancilla.flattening  [Classical.choice, Quot.sound, propext]
+Ancilla.pointwise  [Classical.choice, Quot.sound, propext]
+Ancilla.remaining_squares  [Classical.choice, Quot.sound, propext]
+Ancilla.gap_identity  [Classical.choice, Quot.sound, propext]
+Ancilla.ratio_pos  [Classical.choice, Quot.sound, propext]
+Ancilla.threshold_identity  [Classical.choice, Quot.sound, propext]
+Ancilla.required  [Classical.choice, Quot.sound, propext]
+Ancilla.padding  [Classical.choice, Quot.sound, propext]
+Ancilla.even_value  [Classical.choice, Quot.sound, propext]
+Ancilla.ratio_loss  [Classical.choice, Quot.sound, propext]
+Ancilla.ratio_margin  [Classical.choice, Quot.sound, propext]
+Ancilla.entropy_margin  [Classical.choice, Quot.sound, propext]
+Ancilla.rank_two_test  [propext]
+Ancilla.rank_three_test  [propext]
+Ancilla.chart_bound  [Classical.choice, Quot.sound, propext]
+Ancilla.roof_bound  [Classical.choice, Quot.sound, propext]
+
+8 proof modules, one aggregate import, 50 theorems.
+Exit status 0.

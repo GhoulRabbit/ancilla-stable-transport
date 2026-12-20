@@ -1,10 +1,12 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
 \setlength{\emergencystretch}{2em}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}\newcommand{\rank}{\operatorname{rank}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\V}{\mathcal V}
 \newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
@@ -21,42 +23,73 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Ancilla-stable positivity\\ of centred quantum transport costs\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 6 December 2026
+\vspace{3pt}Version 2.0, 20 December 2026
 \end{center}
+
 \noindent\textbf{Abstract.}
-A sum of several noncommuting order-$p$ costs can have nonnegative centred cost on all states even when each summand is negative on some pure pair. Finite unitary averaging gives such examples for every $p>2$. We characterize the sums whose sign remains nonnegative after adjoining any idle ancillary system. They are precisely the costs representable as finite sums of quadratic costs. For a $d$-level system it suffices to test pure states with an ancilla of dimension $d-1$. Every step in the hierarchy of pure-state tests is strict, already for a fixed exponent $p>2$. A three-level example gives the exact gap between unassisted and assisted tests.
+We bound the error in testing the sign of a centred quantum transport cost with a small ancilla. For an observable cost of operator norm one that passes all pure tests with an $s$-dimensional ancilla, the largest loss at dimension $t>s$ is the maximum of $b_s(r)+b_s(u)$ over $r,u\le t$ with $r+u\le d$, where $b_s(r)=(r-s)_+/(2sr^2)$. The dimension-free answer is $1/(4s^2)$. We identify the equality blocks, prove a stability estimate on them and determine the least common exponent that attains the formula uniformly in $d,t$. The proof bounds a rank-constrained convex roof by rotating its contact states and estimating a cut of the cost matrix. Under a bound on the induced quadratic form we also find the minimum at each prescribed witness. It involves two squared $s$-support norms.
 
-\smallskip\noindent\textit{Keywords.} Quantum optimal transport, centred costs, purification, ancillary systems, traceless Hermitian operators.
+\section{The error in a pure-state test}
+An idle two-level system can change the sign of a centred transport cost. For example, on three levels take a cost of norm one that acts as the identity on the traceless matrices of the first two levels and kills the identity of that block. Let it act by $1/4$ on the matrix entries connecting the block to the last level and by zero on the last diagonal entry. The centred cost is nonnegative for all pure pairs. Entangling the first two levels with an idle qubit gives a pair with centred cost $-1/8$. We will see why this is the largest loss on three levels, how to realize this operator with observable costs, and why a fourth level doubles the loss.
 
-\section{How much can a pure-state test see?}
-Take an observable with levels $-1,0,1$ and charge $|\lambda-\mu|^p$ for transport between levels. When $p>2$, the middle level and an equal superposition of the two outer levels give a negative centred cost. Can the failure disappear when we add several individually failing observables measured in different bases? This is the existence question raised in the open problems of \cite{anon}. We give a positive answer even for mixed states. Another way to probe the resulting sign is to leave the measuring apparatus alone and entangle the input with a system on which it does nothing. This second test has an exact threshold, and it can see a failure that escapes every pure-state test on the original system.
-
-Let $H=\C^d$, $d\geq2$, and let $\overline H$ be its conjugate space. For a self-adjoint $A$ put
+Let $H=\C^d$, with $d\ge2$, and let $\overline H$ denote the conjugate space. We identify $H\otimes\overline H$ with the Hilbert space of matrices by $v\otimes\bar w\mapsto vw^*$. We write $|X\rangle$ for the vector of a matrix $X$. For a self-adjoint $A$ put
 \[
- \Delta_A=A\otimes I-I\otimes\overline A,\qquad G_p(A)=|\Delta_A|^p
- \quad(p>0).
+ \Delta_A=A\otimes I-I\otimes\overline A,\qquad G_p(A)=|\Delta_A|^p,\quad p>0.
 \]
-Our costs are finite sums $C=\sum_j G_{p_j}(A_j)$ with possibly different positive orders. Positive weights may be absorbed into the observables. A coupling of states $\rho,\sigma$ is a density operator on $H\otimes\overline H$ with marginals $\sigma$ and $\overline\rho$. Write $L_C(\rho,\sigma)$ for the minimum of the expectation of $C$ over these couplings, and set
+A cost $C$ is a finite sum of these operators. We allow different exponents, and absorb positive weights by scaling $A$. In the matrix picture $C$ preserves adjoints, is positive semidefinite as a Hilbert space operator and kills $|I\rangle$.
+
+A coupling of states $\rho,\sigma$ is a density matrix on $H\otimes\overline H$ with marginals $\sigma$ and $\overline\rho$. Denote the minimum of $\tr(C\pi)$ over couplings $\pi$ by $L_C(\rho,\sigma)$ and put
 \[
  S_C(\rho,\sigma)=L_C(\rho,\sigma)
-             -\tfrac12L_C(\rho,\rho)-\tfrac12L_C(\sigma,\sigma).
+             -\tfrac12 L_C(\rho,\rho)-\tfrac12 L_C(\sigma,\sigma).
 \]
-All these quantities are finite. This is the channel-based transport convention of De Palma and Trevisan \cite{dpt,bptv}. The positive quadratic cone $\mathcal C_2$ consists of finite sums $G_2(B_j)$ with $B_j$ self-adjoint. Its elements have $S_C\geq0$ on all pairs \cite[Thm.~1 and Cor.~1]{dpt}.
+This is the channel convention of De Palma and Trevisan \cite{dpt,orders}. A quadratic cost, that is, a finite sum of $G_2(B)$, has nonnegative centred cost on all states \cite[Theorem~1 and Corollary~1]{dpt}. We denote the cone of such costs by $\mathcal C_2$.
 
-For an auxiliary space $\C^s$, write $C^{[s]}=\sum_jG_{p_j}(A_j\otimes I_s)$. After a fixed permutation of tensor factors this is $C\otimes I_{s^2}$, so the amplification depends only on the cost. We call the sign \emph{ancilla-stable} if $S_{C^{[s]}}\geq0$ on every pair of states for every $s\geq1$. We refer to a \emph{level-$s$ pure test} when the two states on $H\otimes\C^s$ are pure.
+Replacing $A$ by $A\otimes I_t$ in every term amplifies $C$ to $C^{[t]}$, a permutation of $C\otimes I_{t^2}$. Define the loss at level $t$ by
+\[
+ \ell_t(C)=\max\{-S_{C^{[t]}}(P,Q): P,Q\text{ pure on }H\otimes\C^t\}.
+\]
+Equal inputs give zero. We say that $C$ passes level $s$ if $\ell_s(C)=0$.
 
-\begin{theorem}\label{main}
-The following conditions are equivalent.
-\begin{enumerate}
-\item The sign of $C$ is ancilla-stable.
-\item Every level-$(d-1)$ pure test is nonnegative.
-\item The real quadratic form $q_C$ given in \eqref{eq:q} is positive semidefinite on the traceless Hermitian matrices.
-\item $C$ belongs to $\mathcal C_2$.
-\end{enumerate}
-More precisely, for every $s$ a level-$s$ pure test detects a negative value exactly when $q_C(X)<0$ for some traceless Hermitian $X$ having at most $s$ positive and at most $s$ negative eigenvalues, counted with multiplicity.
+\Needspace{5\baselineskip}
+\begin{theorem}[Sharp loss]\label{th:loss}
+Let $1\le s<t$ and $s\le d-2$. Set
+\[
+ b_s(r)=\frac{(r-s)_+}{2sr^2},\qquad
+ B_{d,s,t}=\max_{\substack{1\le r,u\le t\\r+u\le d}}
+                  \bigl(b_s(r)+b_s(u)\bigr),
+\]
+with integer ranks. Then
+\begin{equation}\label{eq:loss}
+     \max_{\|C\|_{\rm op}\le1,\ \ell_s(C)=0}\ell_t(C)=B_{d,s,t}.
+\end{equation}
+The maximum can be attained using a single common exponent $p=\log_2 6$. For each maximizing pair of ranks it can be attained on purifications of the uniform states of two orthogonal subspaces of those ranks.
 \end{theorem}
 
-Section~\ref{sec:sharp} constructs, for each $s<d-1$, a cost of a single prescribed order $p>2$ that passes level $s$ and fails level $s+1$. Section~\ref{sec:avg} constructs noncommuting observables whose individual failures cancel on all mixed states. These results answer the cancellation question in \cite{anon} and classify the ancilla-stable version of its sign problem. The classification using only mixed states of the original system remains a separate question.
+The largest possible value is $1/(4s^2)$, attained precisely in the range $t\ge2s,\ d\ge4s$. At the other extreme, taking $s=d-2$ and $t=d-1$ gives $1/(2(d-2)(d-1)^2)$. For a single extra dimension, $t=s+1$, the loss is $1/(2s(s+1)^2)$ if $d<2s+2$, and twice that otherwise.
+
+To evaluate the maximum in general, one may restrict to ranks at most $2s$. Indeed $b_s$ increases from $s$ to $2s$ and then decreases. For one rank above $s$, take $\min(t,2s,d-1)$ and $1$. If $d\ge2s+2$, compare this with the two nearest integers on either side of $\min(d,2t,4s)/2$, counting the midpoint twice when integral. This works because $b_s$ is concave on $[s,2s]$.
+
+The operator norm estimate applied directly to a displacement $B$ gives $|q_C(B)|\le\|B\|_1^2/2$, where $\|\cdot\|_1$ is the trace norm. Even for the uniform state on $2s$ levels, every approximation by a rank-$s$ state has trace norm error at least one. Indeed, on the support of the approximation the excess mass is at least $1/2$, and the missing mass outside is just as large. This estimate gives no decay as $s$ grows. To get the $s^{-2}$ rate we choose a whole ensemble. At a state that is hardest to approximate in mean quadratic cost, every atom of an optimal ensemble minimizes the same quadratic function subject to a rank constraint. Rotating just one of its eigenvectors gives a second-order inequality. The sum of those inequalities is controlled by the cost on a single traceless matrix. This keeps the dimension of the surrounding space out of the estimate.
+
+Sections~\ref{sec:roof} and \ref{sec:blocks} prove Theorem~\ref{th:loss}. Section~\ref{sec:eq} identifies the equality blocks. Section~\ref{sec:order} determines when a common order suffices. The pointwise formula in Section~\ref{sec:point} also supplies the rounding used in the stability theorem of Section~\ref{sec:near}.
+
+\paragraph{Related problems.}
+The cost cones of \cite{anon} are nested in the exponent. That work gives an operator-norm approximation problem for an individual observable and asks whether noncommuting observables whose individual centred costs change sign can have a nonnegative sum in the sense of the combined transport problem. Appendices~A and B give such sums for each $p>2$ and records strict separation of all successive nontrivial pure tests. These qualitative statements and the characterization below appeared in the first version of this paper. The size of the loss concerns a different optimization, with the norm of the entire cost fixed.
+
+In the companion work \cite{mixed}, the target tests allow arbitrary mixed marginals. The least pure level guaranteeing all mixed tests at level $s$ is $\max\{\min(s,d-1),\min(2s,\lfloor d/2\rfloor)\}$. Here both the initial and the target tests are pure. Keeping both tests pure makes it possible to work with two independent rank constraints on a single matrix.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Qualitative threshold]\label{main}
+For an observable cost $C$ the following conditions are equivalent.
+\begin{enumerate}
+\item The centred cost of $C^{[s]}$ is nonnegative on all state pairs for every $s\ge1$.
+\item Every level-$(d-1)$ pure test is nonnegative.
+\item The quadratic form $q_C$ in \eqref{eq:q} is positive semidefinite on the traceless Hermitian matrices.
+\item $C\in\mathcal C_2$.
+\end{enumerate}
+For each $s$ a level-$s$ pure test detects a negative value exactly when $q_C(X)<0$ for some traceless Hermitian $X$ having at most $s$ eigenvalues of each strict sign, counted with multiplicity.
+\end{theorem}
 
 \section{A signed form for an observable cost}
 Let $\V=\{X=X^*,\ \tr X=0\}$ with real inner product $\bk{X}{Y}=\tr(XY)$. Use distinct eigenvalues in each decomposition $A_j=\sum_i\lambda_{ji}E_{ji}$. For $X\in\V$ define
@@ -66,6 +99,7 @@ Let $\V=\{X=X^*,\ \tr X=0\}$ with real inner product $\bk{X}{Y}=\tr(XY)$. Use di
 \end{equation}
 In fact $q_C(X)=-\tfrac12\tr(C(X\otimes\overline X))$. It is therefore intrinsic even when $C$ has more than one observable presentation. Denote its symmetric operator on $\V$ by $M_C$.
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{cone}
 Every cost under consideration is a real linear combination of quadratic costs. On this real span $C\mapsto M_C$ is injective, and $C\in\mathcal C_2$ exactly when $M_C\geq0$.
 \end{lemma}
@@ -85,9 +119,10 @@ Choose a real orthonormal basis $F_1,\ldots,F_{d^2-1}$ of $\V$. If $M$ is a real
 For the coordinate column $b$ of $B^\circ$, $\Gamma(bb^\mathsf T)=G_2(B)$. The signed representation gives $\Gamma(M_C)=C$ by linearity. Conversely, the real spectral decomposition of $M$ and the quadratic formula for $q_{G_2(B)}$ give $M_{\Gamma(M)}=M$. A positive semidefinite $M$ factors as a sum of $bb^\mathsf T$ with positive signs. This proves all claims.
 \end{proof}
 
-The positive frame correspondence between quadratic costs and traceless observables was developed by Bunth \cite[Sect.~4]{bunth}. Lemma~\ref{cone} uses its real linear extension. The new sign test enters through the geometry of the differences of reduced states.
+The positive frame correspondence between quadratic costs and traceless observables was developed by Bunth \cite[Sect.~4]{bunth}. Lemma~\ref{cone} uses its real linear extension. The sign test uses the geometry of the differences of reduced states.
 
 \section{Purification and inertia}
+\Needspace{5\baselineskip}
 \begin{lemma}\label{inertia}
 Let $P,Q$ be pure states on $H\otimes\C^s$ and write $\rho,\sigma$ for their reduced states on $H$. Then
 \[
@@ -96,7 +131,7 @@ Let $P,Q$ be pure states on $H\otimes\C^s$ and write $\rho,\sigma$ for their red
 The positive multiples of nonzero differences obtainable this way are precisely the nonzero $X\in\V$ satisfying $n_+(X),n_-(X)\leq s$, where $n_\pm$ count positive and negative eigenvalues.
 \end{lemma}
 \begin{proof}
-A coupling with pure marginals must be their product: its support lies in the tensor product of their support lines. The same holds for the two self-couplings in the centring. In the $j$th observable the outcome probabilities in $P$ and $Q$ are respectively $\tr(E_{ji}\rho)$ and $\tr(E_{ji}\sigma)$. Expanding the cross product and the two self-products against the symmetric array $|\lambda_{ji}-\lambda_{jl}|^{p_j}$ gives \eqref{eq:q}.
+A coupling with pure marginals must be their product because its support lies in the tensor product of their support lines. The same holds for the two self-couplings in the centring. In the $j$th observable the outcome probabilities in $P$ and $Q$ are respectively $\tr(E_{ji}\rho)$ and $\tr(E_{ji}\sigma)$. Expanding the cross product and the two self-products against the symmetric array $|\lambda_{ji}-\lambda_{jl}|^{p_j}$ gives \eqref{eq:q}.
 
 A partial trace of a pure state over $\C^s$ has rank at most $s$ by Schmidt decomposition, and every state of rank at most $s$ is obtained this way by purifying its spectral decomposition. The positive spectral subspace of $\rho-\sigma$ intersects $\ker\rho$ trivially, hence has dimension at most $\operatorname{rank}\rho$. The negative subspace has dimension at most $\operatorname{rank}\sigma$. Conversely decompose $X=X_+-X_-$ into its positive and negative parts. If $X\ne0$, then $t=\tr X_+=\tr X_->0$. Both $X_+/t$ and $X_-/t$ are states of rank at most $s$ and admit the required purifications. Their difference is $X/t$.
 \end{proof}
@@ -105,7 +140,540 @@ A partial trace of a pure state over $\C^s$ has rank at most $s$ by Schmidt deco
 Every nonzero traceless Hermitian matrix has positive and negative spectrum, and each inertia count is at most $d-1$. Lemma~\ref{inertia} proves the precise statement and the implication from condition 2 to condition 3. Lemma~\ref{cone} gives the equivalence of conditions 3 and 4. A positive quadratic representation amplifies to a positive quadratic representation on every $H\otimes\C^s$. Nonnegativity for quadratic transport gives condition 1. By definition condition 1 implies condition 2.
 \end{proof}
 
+\section{A sharp bound for rank-constrained ensembles}\label{sec:roof}
+Assume throughout this section that $0\le C\le I$ and $C$ passes level $s$. Write $\|X\|_2^2=\tr(X^*X)$. For a subspace $R$ of dimension $r$, use $I_R$ for its orthogonal projection, $o_R=I_R/r$ for its uniform state and $\mathcal D(R)$ for the states supported on $R$. The operator $M_R$ represents the restriction of $q_C$ to the traceless Hermitian matrices supported on $R$. It takes values in that same real space. We abbreviate $q_C$ to $q$.
+
+For a state $\rho$ put
+\[
+ V_s(\rho)=\min\{\E q(Y-\rho):\ \E Y=\rho,\quad Y\text{ a state of rank at most }s\}.
+\]
+We always use finite ensembles. If $\rho$ is supported on $R$, every atom of positive weight is supported there, since the expectation of its mass on $R^\perp$ vanishes. In particular $V_s$ is intrinsic to the face on which we compute it.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Rank reduction]\label{th:roof}
+For every $R$,
+\begin{equation}\label{eq:roof}
+   \max_{\rho\in\mathcal D(R)} V_s(\rho)\ \le\ \max_{1\le j\le r} b_s(j).
+\end{equation}
+If the maximum on the left is achieved at a state of rank $j>s$, its value is at most $b_s(j)$.
+\end{theorem}
+
+The proof uses two properties specific to the cost. The first is a positivity condition in every basis. The second is a bound on the total of the resulting nonnegative entries across a cut.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Cut estimate]\label{lem:cut}
+For orthogonal unit vectors $v,y$ let $P_v=vv^*$ and put
+\[
+ w(v,y)=-\langle P_v|C|P_y\rangle .
+\]
+These numbers are real, symmetric and nonnegative. Suppose that $P$ is a rank-$s$ projection in $R$, $r>s$, and $Q=I_R-P$. If $(v_i)$ and $(y_j)$ are orthonormal bases of their ranges, then
+\begin{equation}\label{eq:cut}
+  \sum_{i,j} w(v_i,y_j)\le \langle D|C|D\rangle
+       \le\|D\|_2^2=\frac{s(r-s)}r,\qquad D=P-\frac{s}r I_R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The scalar is real because $C$ preserves adjoints, and symmetry follows by self-adjointness. Let $\zeta$ range uniformly over the four fourth roots of unity. The matrix
+\[
+   U_\zeta=\zeta yv^*+\bar\zeta vy^*
+\]
+has eigenvalues $1,-1$ and zeros. Its test is nonnegative by Lemma~\ref{inertia}. Averaging $U_\zeta\otimes\overline{U_\zeta}$ leaves precisely $|P_y\rangle\langle P_v|+|P_v\rangle\langle P_y|$. Thus
+\begin{equation}\label{eq:phase}
+             \E_\zeta q(U_\zeta)=w(v,y)\ge0 .
+\end{equation}
+In any orthonormal basis $(e_i)$ the matrix $\langle P_{e_i}|C|P_{e_j}\rangle$ has zero row sums, since $C|I\rangle=0$. For real $d_i$ and $D=\sum_i d_i P_{e_i}$, expansion gives
+\begin{equation}\label{eq:lap}
+       \langle D|C|D\rangle=\sum_{i<j} w(e_i,e_j)(d_i-d_j)^2 .
+\end{equation}
+Extend the given bases to $H$. The entries of $D$ in \eqref{eq:cut} differ by one across $P,Q$. The terms meeting $R^\perp$ are nonnegative, so discarding them gives the first inequality. The second uses the operator norm bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:roof}]
+We first show that $V_s$ attains its maximum. On $\mathcal D(R)$ set $f(Z)=q(Z-o_R)$. The least average $f_s(\rho)$ of $f$ over rank-at-most-$s$ ensembles with mean $\rho$ is convex, and
+\begin{equation}\label{eq:var}
+             f_s(\rho)=f(\rho)+V_s(\rho).
+\end{equation}
+Indeed the linear term has mean zero. The convex hull of the graph of $f$ on the allowed atoms is compact by Carathéodory's theorem. Its lower boundary gives the minima defining $f_s$, and compactness gives lower semicontinuity.
+
+For upper semicontinuity choose a minimizing ensemble $\rho=\sum_i p_iY_i$. On its support form $E_i=\rho^{-1/2}p_iY_i\rho^{-1/2}$, using the inverse there. Complete the family to a resolution of $I_R$ by rank-one projections on the kernel. For any nearby state $\sigma$ the matrices $\sigma^{1/2}E_i\sigma^{1/2}$ sum to $\sigma$ and have rank at most $s$. Normalize each by its trace and use the trace as weight. A zero trace contributes zero. As $\sigma\to\rho$ the mean of $f$ for this ensemble tends to $f_s(\rho)$ by boundedness of $f$ and continuity of the square root. This proves continuity.
+
+Take a maximizer $\rho$ of $V_s$. Replace $R$ by its support, use $r$ for the new dimension and recenter $f$ at the new $o_R$. Identity \eqref{eq:var} still holds. If $r\le s$ the single atom $\rho$ gives $V_s(\rho)\le0$. Suppose $r>s$.
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{Contact with the quadratic form.}
+For every state $Y$ of rank at most $s$ on $R$,
+\begin{equation}\label{eq:contact}
+                    q(Y-\rho)\ge V_s(\rho).
+\end{equation}
+To see this, translate by $\rho$ and set
+\[
+       F(x)=f_s(\rho+x)-f(\rho)-2\bk{M_R(\rho-o_R)}{x}.
+\]
+The function is convex on the translated face. Maximality gives $F(x)\le F(0)+q(x)$, with $F(0)=V_s(\rho)$. For $y=Y-\rho$ the one-atom bound gives $F(y)\le q(y)$. Since $\rho$ has full rank on $R$, $-ty$ remains in the domain for all sufficiently small $t>0$. Convexity gives
+\[
+ (1+t)F(0)\le tF(y)+F(-ty)\le t q(y)+F(0)+t^2q(y).
+\]
+Subtract $F(0)$, divide by $t$ and let $t\downarrow0$. This gives \eqref{eq:contact}. Every positive-weight atom in a minimizing ensemble must have equality because its mean value is the right-hand side.
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{Variation at one atom.}
+Fix such an atom $Y$ and write
+\[
+ H_Y=M_R(Y-\rho),\qquad g=\tr(H_Y Y),\qquad P=\operatorname{supp}Y
+\]
+where $P$ is the support projection. Variations in every traceless Hermitian direction on $P$ are feasible in both signs for small displacements. The derivative of \eqref{eq:contact} gives $PH_YP=gP$. Varying $Y$ by unitary conjugation on $R$ gives $[Y,H_Y]=0$ by testing against all skew-adjoint generators. Thus $H_Y$ has zero off-diagonal block across $P$.
+
+If $\rank Y<s$, we can move from $Y$ towards any pure state on $R$. The one-sided derivative gives $H_Y\ge g I_R$. Since $\tr H_Y=0$, this implies $g\le0$. Suppose now that $Y=\sum_{i=1}^s\lambda_i P_{v_i}$ has rank $s$, with orthonormal $v_i$. For any unit $y$ in the range of $Q=I_R-P$ put $h_y=\langle y,H_Y y\rangle$. In the spectral decomposition replace $v_i$ by $\sqrt{1-t}\,v_i+\zeta\sqrt t\,y$. The change in $Y$ is
+\[
+          \lambda_i t(P_y-P_{v_i})+\lambda_i\sqrt{t(1-t)}\,U_\zeta .
+\]
+The new atom is feasible for $0<t<1$. Expand \eqref{eq:contact} around the minimizing atom and average over the four phases. By \eqref{eq:phase},
+\[
+ 0\le 2\lambda_i t(h_y-g)+\lambda_i^2t(1-t)w(v_i,y)
+                 +\lambda_i^2 t^2 q(P_y-P_{v_i}).
+\]
+Divide by $\lambda_i^2t$ and send $t$ to zero. We obtain
+\begin{equation}\label{eq:rot}
+                \frac{2(g-h_y)}{\lambda_i}\le w(v_i,y).
+\end{equation}
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{Summation.}
+For a basis $(y_j)$ of $Q$ the zero trace gives $\sum_j h_{y_j}=-sg$. In particular $\sum_j(g-h_{y_j})=rg$. Summing \eqref{eq:rot} over both indices and using \eqref{eq:cut} gives
+\begin{equation}\label{eq:sum}
+ 2rg\sum_i\lambda_i^{-1}\le\sum_{i,j}w(v_i,y_j)\le s(r-s)/r .
+\end{equation}
+As $\sum_i\lambda_i=1$, the reciprocal sum is at least $s^2$. This proves $g\le b_s(r)$ for every atom. Finally $\E H_Y=0$, so
+\[
+ V_s(\rho)=\E\tr(H_Y(Y-\rho))=\E g\le b_s(r).
+\]
+This proves both assertions.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:loss}]
+For a nonzero difference of two reduced states of rank at most $t$, take its positive and negative parts. Dividing each by their common trace gives $\alpha(\rho-\sigma)$ as the original difference, where $\rho,\sigma$ have orthogonal supports of dimensions $r,u\le t$ and $0<\alpha\le1$. The trace bound follows by testing the difference on its positive support.
+
+Take independent minimizing ensembles $Y,Z$ of $\rho,\sigma$. Since $C$ passes level $s$,
+\begin{equation}\label{eq:round}
+     0\le \E q(Y-Z)=q(\rho-\sigma)+V_s(\rho)+V_s(\sigma).
+\end{equation}
+The cross term between the two centred increments vanishes by independence. Theorem~\ref{th:roof} bounds the last two terms by $b_s(j)+b_s(k)$ for some $j\le r,\ k\le u$. These are eligible ranks in Theorem~\ref{th:loss}. Multiplication by $\alpha^2\le1$ finishes the proof.
+\end{proof}
+
+\section{Costs attaining the bound}\label{sec:blocks}
+For subspaces $R,U$ write $C_{RU}$ for the compression of $C$ to $R\otimes\bar U$. Write $\Pi_R$ for the orthogonal projection in $R\otimes\bar R$ onto traceless matrices. For $1\le a\le r=\dim R$ define
+\[
+ A_{a,r}=\frac12\left(1-\frac1{ar}\right),\qquad J_r=1-\frac1{r^2}.
+\]
+Let $T_{R,a}$ be the operator equal to $\Pi_R$ on the square block, to $A_{a,r} I$ on both rectangular blocks between $R$ and $R^\perp$, and to zero on the remaining square block, with no couplings between blocks. For $X\in\V$ put $X_R=I_R X I_R$. Since $\Pi_R=I-|I_R\rangle\langle I_R|/r$ on the square block and $\tr X_{R^\perp}=-\tr X_R$,
+\begin{equation}\label{eq:one}
+ q_{T_{R,a}}(X)=\frac1{2r}
+        \left(\tr X_R^2-\frac{(\tr X_R)^2}{a}\right).
+\end{equation}
+In particular $T_{R,s}$ passes level $s$ once realized as an observable cost. Indeed, compression does not increase either inertia count. If $\tr X_R\ge0$, its magnitude is bounded by the sum of at most $s$ positive eigenvalues. Cauchy--Schwarz gives $(\tr X_R)^2\le s\tr X_R^2$. Apply the same argument to $-X_R$ for negative trace.
+
+The issue is to produce the small rectangular coefficient $A_{a,r}$ with a positive sum of observables. The following scalar inequality gives exactly the amount of freedom available with a single exterior level.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Two spectral levels]\label{lem:disp}
+Let $r\ge2$, $p>2$, $\theta=1/(p-1)$, $z=\lfloor r/2\rfloor/r$ and
+\[
+ K_{r,p}=2\bigl(z^\theta+(1-z)^\theta\bigr)^{1/\theta}.
+\]
+For real numbers $x_1,\ldots,x_r$ and $c$,
+\begin{equation}\label{eq:disp}
+ \frac1{r^2}\sum_{i,j}|x_i-x_j|^p
+       \le K_{r,p}\frac1r\sum_i|x_i-c|^p .
+\end{equation}
+The constant is attained with two values, of multiplicities $\lfloor r/2\rfloor$ and $\lceil r/2\rceil$.
+\end{lemma}
+\begin{proof}
+This is the top eigenvalue calculation for the complete graph $p$-Laplacian \cite{amg}. We include a short proof of the needed extremum. Translate to $c=0$. Maximize $\sum_{i<j}|x_i-x_j|^p$ subject to $\sum_i|x_i|^p=1$, and write $\lambda$ for this positive maximum. With $\psi(t)=|t|^{p-2}t$ the multiplier equations are
+\[
+                \sum_j\psi(x_i-x_j)=\lambda\psi(x_i),
+\]
+as is seen by multiplying by $x_i$ and summing. Their unweighted sum gives $\sum_i\psi(x_i)=0$. Split the entries into $m$ nonnegative values $a_i$ and $n$ nonpositive values $-b_j$, assigning any zeros to either group. Then $\sum_i a_i^{p-1}=\sum_j b_j^{p-1}=T>0$. Sum the equations over the first group. Minkowski's inequality on the rectangular array gives
+\[
+   (\lambda T)^\theta
+     =\left(\sum_{i,j}(a_i+b_j)^{p-1}\right)^\theta
+     \le (nT)^\theta+(mT)^\theta .
+\]
+The largest $m^\theta+n^\theta$ occurs at the balanced split. Taking positive constants $a,b$ satisfying $ma^{p-1}=nb^{p-1}$ gives equality there, by direct substitution. The constant in \eqref{eq:disp} is $2\lambda/r$.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Block realization]\label{lem:block}
+If $p>2$ and $J_r\le K_{r,p}A_{a,r}$, $T_{R,a}$ is a finite sum of order-$p$ costs. For $r=a=1$ it is zero.
+\end{lemma}
+\begin{proof}
+Take the equality spectrum in Lemma~\ref{lem:disp} with $c=0$, scale it to make the left side $J_r$, and set the observable to zero on $R^\perp$. Average the cost over conjugations by unitaries on $R$. On $R\otimes\bar R$ the average kills the identity and is scalar on the traceless subspace. Indeed, conjugation on the traceless Hermitian matrices is irreducible over the reals. An invariant nonzero subspace contains a nonscalar diagonal matrix, hence a difference of two diagonal units by permutation and subtraction. The conjugates of the differences span by diagonalization. The average is self-adjoint and preserves adjoints, so the scalar assertion follows by its eigenspaces and complex linearity.
+
+The trace on the square block is $r^2 J_r=r^2-1$, hence the scalar there is one. Each rectangular block is scalar with value $\sum_i |x_i|^p/r=J_r/K_{r,p}$, and the remaining block vanishes. Add $(A_{a,r}-J_r/K_{r,p})G_p(I_R)$ to obtain $T_{R,a}$. By compactness of the unitary orbit and Carathéodory's theorem the average has a finite convex representation.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{th:loss}]
+First observe that $p\ge\log_2 6$ suffices for every $r\ge2$ and $1\le a\le r$. For a balanced split $m+n=r$, test \eqref{eq:disp} on $m$ entries equal to $1$ and $n$ equal to $-1$, with $c=0$. Since $r(r+1)\le6mn$,
+\[
+ K_{r,p}\ge \frac{2^{p+1}mn}{r^2}
+       \ge \frac{2(r+1)}r =\frac{J_r}{A_{1,r}}\ge\frac{J_r}{A_{a,r}}.
+\]
+Take orthogonal subspaces $R,U$ of any maximizing ranks $r,u$. For each rank greater than $s$ include the corresponding $T_{R,s}$ or $T_{U,s}$ and sum the included operators. On the rectangular block between them the coefficients add to at most one. All other blocks have norm at most one, and an included traceless block gives norm one. Each term passes level $s$ by \eqref{eq:one}. At $o_R-o_U$ their combined value is $-b_s(r)-b_s(u)$, as required.
+\end{proof}
+
+In particular, for $d=3$, $s=1$ and $r=2$ the construction acts on the three traceless directions of $R$ by one and on the two rectangular blocks by $1/4$. One may replace averaging by the three Pauli matrices supported on $R$ and extended by zero. At $2^p=6$ their costs sum to $12 T_{R,1}$. On each Pauli direction exactly two terms act by $6$, and on the rectangular blocks each term acts by one.
+
+\section{Equality in the loss bound}\label{sec:eq}
+Two features of an extremal pair can be recovered from the cost. On each support larger than the test dimension, the state is uniform and every observable leaves the support invariant. When both supports are large, the cost on the rectangle joining them is determined as well.
+
+For a projection $P$ chosen with the invariant probability measure on the rank-$s$ projections of $R$, $1\le s<r$, put $Y=P/s$. Define
+\[
+    d_R=\frac{\langle I_R|C|I_R\rangle}{r},\qquad
+    T_R=\tr\bigl(\Pi_R(I-C_{RR})\bigr).
+\]
+Both numbers are nonnegative when $0\le C\le I$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:haar}
+For $q=q_C$,
+\begin{equation}\label{eq:haar}
+ \E q(Y-o_R)=b_s(r)\left(1-d_R-\frac{T_R}{r^2-1}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The covariance of $Y-o_R$ on the traceless Hermitian matrices in $R$ is scalar by the irreducibility used in Lemma~\ref{lem:block}. Its trace is $1/s-1/r$. For an orthonormal basis $(F_i)$ of that space,
+\[
+   \sum_i F_i\otimes\overline F_i
+        =|I_R\rangle\langle I_R|-\frac1r I_{R\otimes\bar R}.
+\]
+Indeed, adjoining $I_R/\sqrt r$ gives a complex orthonormal basis of all matrices on $R$. The sum for a full basis can be computed using the matrix units. Therefore
+\[
+ \E q(Y-o_R)=\frac{1/s-1/r}{2(r^2-1)}
+       \left(\frac{\tr C_{RR}}r-\langle I_R|C|I_R\rangle\right).
+\]
+Use $\tr C_{RR}=r^2-1-T_R+d_R$ to obtain \eqref{eq:haar}.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:rigid}
+Let $0\le C\le I$ pass level $s$. If a state $\rho$ of rank $r>s$ maximizes $V_s$ on its support $R$ with value $b_s(r)$, then $\rho=o_R$ and $C_{RR}=\Pi_R$. Every observable in any presentation of $C$ preserves $R$.
+\end{lemma}
+\begin{proof}
+In the proof of Theorem~\ref{th:roof} the mean of $g$ now reaches its upper bound $b_s(r)>0$. Each contact atom in a minimizing ensemble has rank $s$, and equality in the reciprocal sum forces $Y=P/s$. Both inequalities in \eqref{eq:cut} are equalities. Thus $C|D\rangle=|D\rangle$ by positivity of $I-C$. Every weight between $R$ and $R^\perp$ in the adapted basis vanishes by \eqref{eq:lap}, since both values of $D$ on $R$ are nonzero.
+
+For any unit $y$ in $Q=I_R-P$ use a basis of $Q$ containing $y$. The zero row sums and the vanishing exterior weights give $\langle P_y|C|I_R\rangle=0$. Consequently
+\[
+  \sum_{i=1}^s w(v_i,y)=-\langle P_y|C|D\rangle=s/r .
+\]
+Each inequality \eqref{eq:rot} is sharp by equality in the sum. Using $\lambda_i=1/s$ gives $h_y=g-1/(2sr)$. The first variation on $P$ and across the two subspaces now yields
+\[
+       H_Y=gI_R-\frac{Q}{2sr}=\frac{Y-o_R}{2r}.
+\]
+Averaging and using $\E H_Y=0$ proves $\rho=o_R$.
+
+By \eqref{eq:contact}, every normalized rank-$s$ projection on $R$ satisfies $q(Y-o_R)\ge b_s(r)$. Lemma~\ref{lem:haar} forces $d_R=T_R=0$. Positivity of $C$ and $I-C$ gives $C|I_R\rangle=0$ and the identity action on the traceless matrices of $R$. In a sum of positive terms each term must kill $|I_R\rangle$. For $G_p(A)$ this says $\Delta_A|I_R\rangle=0$, or $[A,I_R]=0$.
+\end{proof}
+
+For Hermitian matrices define $D_C(Y,Z)=\tr(C(Y\otimes\overline Z))$. This is symmetric by the spectral formula. In particular
+\[
+ q(Y-Z)=D_C(Y,Z)-\tfrac12D_C(Y,Y)-\tfrac12D_C(Z,Z)
+\]
+for states. Call a rank active if it is greater than $s$.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Equality blocks]\label{th:eq}
+Under the hypotheses of Theorem~\ref{th:loss}, suppose $\|C\|_{\rm op}\le1$ and $\ell_s(C)=0$. For reduced states $\rho,\sigma$ of ranks at most $t$, $q(\rho-\sigma)=-B_{d,s,t}$ holds exactly under the following conditions.
+\begin{enumerate}
+\item The supports $R,U$ are orthogonal and their ranks $r,u$ maximize the expression for $B_{d,s,t}$. Exchange the states if necessary so that $r>s$.
+\item On each active support the state is uniform and the square compression equals the traceless projection.
+\item If $u>s$ then $C_{RU}=(A_{s,r}+A_{s,u})I$. If $u\le s$ then for every Hermitian $Y$ on $R$,
+\begin{equation}\label{eq:small}
+ D_C(Y,\sigma)=\left(A_{s,r}+\tfrac12 D_C(\sigma,\sigma)\right)\tr Y .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+As $B_{d,s,t}>0$, equality in \eqref{eq:round} and the bound following it requires $\alpha=1$. A projection on which $\rho-\sigma$ has trace one carries all of $\rho$ and none of $\sigma$. Hence the supports are orthogonal. On each support the given state maximizes $V_s$, since replacing it by a maximizing state there still gives a sum bounded by $B_{d,s,t}$ by \eqref{eq:roof}. The second assertion of Theorem~\ref{th:roof} gives the bound with the actual ranks. For rank at most $s$ the value is zero, by the single atom and the nonnegative tests on that support. Equality forces the maximizing ranks and Lemma~\ref{lem:rigid} gives condition 2.
+
+Replace each active state by an independent invariant normalized rank-$s$ projection on its support. Keep the other state fixed if its rank is at most $s$. The identity in \eqref{eq:round} still gives mean zero by \eqref{eq:haar}. All the tests are nonnegative, and continuity and full support of the measures give zero for every choice of projections. On the first block $D_C(P/s,P/s)=1-1/(sr)=2A_{s,r}$. The same formula holds on the second active block with $u$ in place of $r$.
+
+The rank-$s$ projections span the Hermitian matrices on each active support. Their mean is scalar and their differences include every difference of orthogonal rank-one projections by filling both with the same $s-1$ directions. Linearity gives \eqref{eq:small} in the one-active case. For two active supports, bilinearity gives
+\[
+  D_C(Y,Z)=(A_{s,r}+A_{s,u})(\tr Y)(\tr Z)
+\]
+on the entire pair of Hermitian spaces. Their simple tensors span the Hermitian matrices on the rectangle, giving condition 3. Conversely, substituting the three conditions into $q(\rho-\sigma)$ gives the result since $J_r/2-A_{s,r}=b_s(r)$ for $r>s$.
+\end{proof}
+
+\section{The least common order}\label{sec:order}
+Write $\mathcal C_p$ for the cone generated by the $G_p(A)$ with one fixed exponent $p$. For $p\le2$ the inclusion $\mathcal C_p\subseteq\mathcal C_2$ follows from exponent monotonicity \cite{anon}. The Appendix shows that every $p>2$ permits a loss. The orders permitting the \emph{largest} loss have a further threshold.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:order}
+Set
+\[
+   p_0(s)=2+\log_2\frac{4s^2-1}{4s^2-2}.
+\]
+For fixed $s$, the maximum in \eqref{eq:loss} is attainable in $\mathcal C_p$ for every $d\ge s+2$ and $t>s$ exactly when $p\ge p_*(s)$. Here $p_*(s)=p_0(s)$ except at $s=2$, where $p_*(2)$ is the unique solution $p>2$ of
+\begin{equation}\label{eq:oddthree}
+        (5/16)^{1/(p-1)}+(5/8)^{1/(p-1)}=1 .
+\end{equation}
+In particular $p_*(2)\simeq2.100617$, whereas $p_0(2)\simeq2.099536$.
+
+For any fixed $d\ge4s$ and $t\ge2s$, the least order is $p_0(s)$, including at $s=2$. The least order working simultaneously for all $s,d,t$ is $\log_2 6$.
+\end{theorem}
+
+\begin{proof}
+The fixed-order feasible sets are compact. To see this, normalize single nonzero terms to have trace one. Subtracting the least eigenvalue from each observable leaves the term unchanged. The largest remaining eigenvalue is bounded by one since its $p$th power occurs in the trace. The trace-one generators thus form a compact set. Convex combinations give all costs of trace one in the cone and the operator bound limits the total trace to $d^2$. The test constraints are closed, and the loss is continuous by Lemma~\ref{inertia}. Hence failure of attainment entails a strict gap.
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{One exterior dimension.}
+For $s<r\le2s$, take $d=r+1,\ t=r$. At most one rank can exceed $s$, and strict increase of $b_s$ up to $2s$ makes $(r,1)$ the unique maximizing pair up to exchange. Theorem~\ref{th:eq} and Lemma~\ref{lem:rigid} force every observable to split as an $r$-dimensional block and a scalar. The two normalized traces of the cost on the square and the rectangle are $J_r$ and $A_{s,r}$. For the latter, the one-dimensional compression on the other square is zero. Applying Lemma~\ref{lem:disp} to the eigenvalues of each block and its exterior scalar gives $J_r\le K_{r,p} A_{s,r}$.
+
+Conversely, if this inequality holds for every $s<r\le2s$, Lemma~\ref{lem:block} realizes every active block needed in the proof of Theorem~\ref{th:loss}. We therefore have the exact criterion
+\begin{equation}\label{eq:criterion}
+  L_{s,r}:=\frac{J_r}{2A_{s,r}}=1+\frac{r-s}{sr^2-r}
+      \ \le\ K_{r,p}/2\qquad(s<r\le2s).
+\end{equation}
+For each such $r$ the right side increases strictly with $p$ by the power-sum formula in Lemma~\ref{lem:disp}. At $r=2s$ it is $2^{p-2}$, so $p\ge p_0(s)$ is necessary.
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{Odd ranks.}
+Take $p=p_0(s)$ for now. We have
+\begin{equation}\label{eq:margin}
+ 1-\frac{L_{s,r}}{L_{s,2s}}
+   =\frac{(r-2s)(s(r-2s)+1)}{(4s^2-1)(sr^2-r)}
+   \ge\frac{s-1}{s(4s^2-1)r^2}\qquad(r<2s).
+\end{equation}
+Thus all even ranks satisfy \eqref{eq:criterion}. Suppose $r$ is odd and $s\ge4$. Put $x=1/r$ and $z=(1-x)/2$. Weighted arithmetic--geometric mean applied to $z^{\theta-1}$ and $(1-z)^{\theta-1}$ gives
+\[
+ \frac{K_{r,p}}2\ge \exp\bigl((p-2)(\log 2-D(x))\bigr),\quad
+ D(x)=\tfrac12\bigl((1+x)\log(1+x)+(1-x)\log(1-x)\bigr).
+\]
+As $x\le1/5$,
+\[
+ D(x)=\sum_{j\ge1}\frac{x^{2j}}{2j(2j-1)}
+       \le x^2\left(\frac12+\frac{x^2}{12(1-x^2)}\right)
+       \le \frac{145}{288r^2}.
+\]
+Using $L_{s,2s}=2^{p-2}$, $\log(1+v)\le v$ for $v\ge0$ and $\log 2>69/100$ gives
+\[
+ 1-\frac{K_{r,p}}{2L_{s,2s}}\le (p-2)D(x)
+  \le \frac{145}{288(69/100)(4s^2-2)r^2}
+  <\frac{s-1}{s(4s^2-1)r^2}.
+\]
+For the strict inequality use $(4s^2-1)/(4s^2-2)\le63/62$ and $(s-1)/s\ge3/4$. Comparison with \eqref{eq:margin} proves the claim in this range.
+
+The two small odd ranks are close enough to equality to warrant exact comparisons. Write $\theta=1/(p-1)$. Criterion \eqref{eq:criterion} reads
+\[
+       (z/L_{s,r})^\theta+((1-z)/L_{s,r})^\theta\ge1.
+\]
+For $s=3,r=5$ the two bases are $7/12$ and $7/18$. Since $2^{12}34^{287}<35^{287}$, at $p_0(3)$ we have $\theta<287/299$. Raising to integer powers verifies
+\[
+ (7/12)^{287/299}>\frac{596089}{10^6},\qquad
+ (7/18)^{287/299}>\frac{403912}{10^6}.
+\]
+The lower bounds sum to more than one. For $s=2,r=3$ the two bases give \eqref{eq:oddthree}. Since $15^{10}<2\cdot14^{10}$, at $p_0(2)$ we have $\theta>10/11$. Here
+\[
+   (5/16)^{10/11}<\frac{3474}{10^4},\qquad
+   (5/8)^{10/11}<\frac{6523}{10^4}.
+\]
+The sum falls short of one. The left side of \eqref{eq:oddthree} increases continuously to two, giving the stated exception. At $s=1$ the only rank to test is two. Together with the universal construction this gives the claim for all $s,d,t$.
+
+\Needspace{4\baselineskip}
+\smallskip
+\noindent\textit{Two blocks of dimension $2s$.}
+In the range $d\ge4s,\ t\ge2s$, equality forces two supports of dimension $r=2s$. Lemma~\ref{lem:block} already gives sufficiency at $p_0(s)$. For necessity, in each observable sample independent uniform eigenvalues $X,Y$ from its two invariant blocks, counting multiplicities. With independent copies $X',Y'$,
+\begin{equation}\label{eq:roundness}
+ \E|X-X'|^p+\E|Y-Y'|^p\le2^{p-1}\E|X-Y|^p .
+\end{equation}
+This is the scalar roundness bound of Naor and Oleszkiewicz \cite[Theorem~1.2]{no}. For completeness, on the product of the two uniform probability spaces map a function $f$ to the pair
+\[
+  \bigl(\E_j(f(i,j)-f(i',j)),\ \E_i(f(i,j)-f(i,j'))\bigr)
+\]
+on the disjoint union of the two doubled spaces, with the sum of their probability measures. Its $L^2$ operator norm is at most $\sqrt2$ since the centred row and column means are orthogonal projections onto orthogonal subspaces. The $L^\infty$ norm is at most two. Interpolation gives norm at most $2^{1-1/p}$. Apply this to $f(i,j)=x_i-y_j$.
+
+Summing \eqref{eq:roundness} over the observables gives $2J_r\le2^{p-1}(2A_{s,r})$ by the three block traces in Theorem~\ref{th:eq}. This is $p\ge p_0(s)$.
+\end{proof}
+
+\section{The minimum at a prescribed witness}\label{sec:point}
+The operator $C$ acts on matrices, while $M_C$ represents the centred test on $\V$. Bounding $C$ in Theorem~\ref{th:loss} controlled the sum across a cut. A bound on the largest eigenvalue of $M_C$ instead controls the cost of any change by its squared Hilbert--Schmidt length. In this normalization we can keep the witness fixed throughout the optimization.
+
+For a decreasing list $x=(x_1,\ldots,x_r)$ of positive numbers define $E_s(x)=\sum x_i^2$ if $r\le s$, with value zero on the empty list. For $r>s$ choose $0\le k<s$ by removing the leading entries as long as the largest remaining entry exceeds the remaining mass divided by the number of remaining slots. In formulas, at termination
+\[
+ x_k>c\ge x_{k+1},\qquad
+ c=\frac{\sum_{i>k}x_i}{s-k},\qquad
+ E_s(x)=\sum_{i\le k}x_i^2+(s-k)c^2 ,
+\]
+where the first comparison is omitted when $k=0$. Each removal lowers the quotient, and one remaining slot suffices for the stopping condition. This is the squared $s$-support norm \cite{afs}. We use the associated unbiased sparsification \cite{barnes} in a spectral basis.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:sparse}
+There is a random list $\widehat x$ of at most $s$ nonzero entries, all nonnegative, with unchanged total mass, $\E\widehat x=x$ and $\|\widehat x\|_2^2=E_s(x)$ in every outcome. For mass one and $r>s$,
+\begin{equation}\label{eq:sparsegap}
+ E_s(x)-\|x\|_2^2
+ \le \left(\frac1s-\frac1r\right)
+        \left(1-\frac{k(r-s)}{s(r-k)}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r\le s$ take the list itself. Otherwise retain the first $k$ entries. Select exactly $s-k$ tail positions with inclusion probabilities $x_i/c$, putting $c$ in each selected position and zero elsewhere. The probabilities belong to the unit cube and sum to $s-k$. Every vertex of this slice is integral, since two fractional coordinates allow a perturbation preserving the sum, and one fractional coordinate is ruled out by integrality of the sum. A convex decomposition into vertices gives the desired sampling law. This proves the first assertion. For mass one we have $c\le1/s$. Cauchy--Schwarz on the tail gives
+\[
+ E_s(x)-\|x\|_2^2\le (s-k)c^2-\frac{(s-k)^2c^2}{r-k}
+                  \le\frac{(s-k)(r-s)}{s^2(r-k)},
+\]
+which equals the right side of \eqref{eq:sparsegap}.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:point}
+For $X\in\V$ let $x^+,x^-$ list the positive eigenvalues of $X$ and $-X$, respectively, in decreasing order. For every $s\ge1$,
+\begin{equation}\label{eq:point}
+ \min_{\substack{\ell_s(C)=0\\\lambda_{\max}(M_C)\le1}}q_C(X)
+     =\|X\|_2^2-E_s(x^+)-E_s(x^-).
+\end{equation}
+For each $p\ge\log_2 6$ the minimum is attained in $\mathcal C_p$.
+\end{theorem}
+\begin{proof}
+We may assume $X\ne0$. Apply Lemma~\ref{lem:sparse} to the two lists in an eigenbasis of $X$ to obtain a random traceless $\widehat X$ of mean $X$ with both inertia counts at most $s$. Put $\eta=E_s(x^+)+E_s(x^-)>0$. Then
+\[
+ 0\le \E q_C(\widehat X)
+   =q_C(X)+\E q_C(\widehat X-X)
+   \le q_C(X)+\eta-\|X\|_2^2.
+\]
+Here the last step uses the upper spectral bound.
+
+To attain equality form a diagonal $Z$ in the same basis. Keep each sign and each retained eigenvalue, and replace the magnitude of \emph{every} tail entry by its corresponding $c$. Leave the kernel at zero. We have $\tr ZX=\eta$. The sum of the squares of the largest $s$ eigenvalues of each of the positive and negative parts $Z_+,Z_-$, padded by zeros, is $E_s(x^+)$ and $E_s(x^-)$ respectively. Consider
+\begin{equation}\label{eq:pointform}
+            q_Z(Y)=\tr Y^2-\frac{(\tr ZY)^2}{\eta}.
+\end{equation}
+It gives the desired value on $X$ and has upper spectral bound one. If $Y=Y_+-Y_-$ has both inertia counts at most $s$, then
+\[
+ \tr ZY\le \tr Z_+Y_+ +\tr Z_-Y_-
+   \le \sqrt{E_s(x^+)}\,\|Y_+\|_2+\sqrt{E_s(x^-)}\,\|Y_-\|_2
+   \le\sqrt\eta\,\|Y\|_2 .
+\]
+For the second inequality, with $P$ the support of $Y_+$, use $\|Z_+P\|_2^2=\tr(PZ_+^2)\le E_s(x^+)$ and likewise on the negative support. Apply the same estimate to $-Y$ to get the absolute value bound.
+
+It remains to realize \eqref{eq:pointform} by observable costs. Partition the basis into blocks $R_i$. Each retained entry forms a singleton with $a_i=1$. The entire tail of each sign, if present, is one block with $a_i=s-k$ for that sign. Treat the kernel as a block with $a_i$ equal to its dimension if nonempty. Write $r_i=\dim R_i$, $Z|_{R_i}=z_iI$ and $t_i=\tr Y_{R_i}$. Thus $\eta=\sum_i a_i z_i^2$. Subtract from $q_Z$ the forms of $\sum_i 2r_i T_{R_i,a_i}$. By \eqref{eq:one} the remainder is
+\[
+   \sum_{i\ne j}\|I_{R_i}YI_{R_j}\|_2^2+
+   \sum_i\frac{t_i^2}{a_i}
+              -\frac{(\sum_i z_i t_i)^2}{\eta}.
+\]
+This is positive semidefinite by Cauchy--Schwarz. Every such form on $\V$ is represented by a quadratic cost by Lemma~\ref{cone}, hence by a cost in $\mathcal C_p$ by \cite[Theorem~2.1]{anon}. The blocks themselves are in $\mathcal C_p$ by Lemma~\ref{lem:block} and the universal estimate following it. This completes the construction.
+\end{proof}
+
+One may also optimize over the witness. Write $h_s(r)=(1/s-1/r)_+$ and use the rank constraints $1\le r,u\le t$, $r+u\le d$. Then
+\begin{align}
+ \max_{\ell_s(C)=0,\ \lambda_{\max}(M_C)\le1}\ell_t(C)
+      &=\max_{r,u}\bigl(h_s(r)+h_s(u)\bigr),\label{eq:specloss}\\
+ \max_{\substack{C\ne0\\\ell_s(C)=0}}
+    \frac{-\lambda_{\min}(M_C)}{\lambda_{\max}(M_C)}
+      &=\max_{r,u}\frac{h_s(r)+h_s(u)}{1/r+1/u}
+                 \qquad (t\ge d-1). \label{eq:ray}
+\end{align}
+For \eqref{eq:specloss}, the two lists have equal mass at most one, and \eqref{eq:sparsegap} applies after division by that mass. For \eqref{eq:ray} use homogeneity to normalize both masses to one, giving $\|X\|_2^2\ge1/r+1/u$. The denominator on the left is positive for every nonzero cost by the trace identity in Proposition~\ref{twirl}. In both formulas uniform lists attain the bounds by Theorem~\ref{th:point}. The form \eqref{eq:pointform} has largest eigenvalue one since the subspace perpendicular to $Z$ in $\V$ has positive dimension.
+
+\section{Stability on the extremal supports}\label{sec:near}
+The state and the cost have different error scales. At a fixed active rank near extremality forces a linear error in the square compression and a square-root error in the state. The constants below do not depend on the dimension of the ambient space.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{th:near}
+Let $0\le C\le I$ pass level $s$. Fix $s<r\le2s$, let $\dim R=r$ and suppose $\rho\in\mathcal D(R)$ satisfies $V_s(\rho)\ge b_s(r)-\epsilon$. As $\epsilon\downarrow0$,
+\begin{equation}\label{eq:near}
+  \|C_{RR}-\Pi_R\|_{\rm op}=O_{s,r}(\epsilon),\qquad
+  \|\rho-o_R\|_2=O_{s,r}(\sqrt\epsilon).
+\end{equation}
+Both powers are sharp.
+\end{theorem}
+\begin{proof}
+Write $b=b_s(r)$ and let $\rho_*$ maximize $V_s$ on $\mathcal D(R)$. Once $\epsilon<b-b_s(r-1)$, Theorem~\ref{th:roof} forces $\rho_*$ to have full rank on $R$. We first estimate this maximizing state by the contact argument, then use its estimate to control the cost, and finally return to $\rho$.
+
+Use the notation of the proof of Theorem~\ref{th:roof} at $\rho_*$. At each atom put $\delta=b-g\ge0$, so $\E\delta\le\epsilon$. Enlarge the support projection to rank $s$ if necessary and denote the resulting projection by $P$. Put $Q=I_R-P$ and $D=P-(s/r)I_R$. For a matrix $B$ write $\mathcal L(B)$ for the matrix with vector $C|B\rangle$. Set
+\[
+       A=-Q\mathcal L(P)Q,\qquad
+       E=H_Y-gI_R+\frac{A}{2s^2}.
+\]
+On a unit vector $y$ in $Q$ the expectation of $A$ is the sum of the $s$ weights $w(v_i,y)$ over a basis of $P$. Hence $A\ge0$. At a rank-$s$ atom, summing \eqref{eq:rot} for this $y$ gives $2s^2(g-h_y)\le\langle y,Ay\rangle$ when $g\ge h_y$, and the inequality also holds when $g<h_y$. Together with the first variation this gives $E\ge0$. At a lower-rank atom use $H_Y\ge gI_R$ directly.
+
+By \eqref{eq:cut} the cut deficit $e=s(r-s)/r-\tr A$ is nonnegative. Taking traces gives
+\[
+          0\le\tr E=r\delta-\frac{e}{2s^2}.
+\]
+In particular $\|E\|_2\le r\delta$ and $e\le2rs^2\delta$. Since $(I-C)^2\le I-C$, the first inequality of \eqref{eq:cut} yields $\|\mathcal L(D)-D\|_2\le\sqrt e$. For every unit $y$ in $R$, the zero row sums in a basis containing $y$ give
+\[
+        \langle y,\mathcal L(I_R)y\rangle
+                    =\sum_{j:\ e_j\in R^\perp}w(y,e_j)\ge0
+\]
+using an adapted basis. In \eqref{eq:lap} the weights from $Q$ to $R^\perp$ occur with factor $(s/r)^2$, so $\tr(Q\mathcal L(I_R)Q)\le(r/s)^2e$. Compressing $\mathcal L(P)=\mathcal L(D)+(s/r)\mathcal L(I_R)$ gives
+\begin{equation}\label{eq:astab}
+       \|A-(s/r)Q\|_2\le\sqrt e+(r/s)e.
+\end{equation}
+
+Also $\|Y-P/s\|_2^2\le 2\delta/b$. For $\delta\ge b/2$ use $\tr Y^2-1/s\le1$. Otherwise $g>b/2$ and the atom has rank $s$. By \eqref{eq:sum},
+\[
+       s^2\|Y-P/s\|_2^2\le\sum_i\frac{(1-s\lambda_i)^2}{\lambda_i}
+                 =\sum_i\lambda_i^{-1}-s^2\le s^2\delta/g.
+\]
+Subtract $(Y-o_R)/(2r)$ from the expression for $H_Y$ using $E$. Since $bI_R-Q/(2sr)=(P/s-o_R)/(2r)$, \eqref{eq:astab} gives
+\[
+       \left\|H_Y-\frac{Y-o_R}{2r}\right\|_2
+             \le O_{s,r}(\delta+\sqrt\delta).
+\]
+Averaging and using $\E H_Y=0$ and $\E\sqrt\delta\le\sqrt\epsilon$ yields $\|\rho_*-o_R\|_2=O_{s,r}(\sqrt\epsilon)$.
+
+Average \eqref{eq:contact} at $\rho_*$ with $Y=P/s$ and $P$ an invariant random rank-$s$ projection in $R$. Since $\E Y=o_R$, Lemma~\ref{lem:haar} gives
+\[
+ b\left(d_R+\frac{T_R}{r^2-1}\right)
+      \le\epsilon+q(\rho_*-o_R)
+      \le\epsilon+\frac r2\|\rho_*-o_R\|_2^2.
+\]
+The last inequality follows from $|\tr(C(B\otimes\overline B))|\le\|B\|_1^2\le r\|B\|_2^2$ on $R$, where $\|\cdot\|_1$ is the trace norm. On traceless matrices the compression of $I-C_{RR}$ has norm at most $T_R$. On the identity line the scalar of $C_{RR}$ is $d_R$. For the off-diagonal block use the positivity of $I_R\mathcal L(I_R)I_R$ just proved. Its Hilbert--Schmidt norm is at most its trace $r d_R$. Dividing by $\sqrt r$ bounds the image of the unit identity vector. Thus
+\[
+           \|C_{RR}-\Pi_R\|_{\rm op}\le T_R+(1+\sqrt r)d_R=O_{s,r}(\epsilon).
+\]
+The positivity on the identity vector is essential here. An estimate of the mixed block by Cauchy--Schwarz alone would lose a square root.
+
+Finally take the eigenvalue list $x$ of $\rho$. Its rank is $r$ for small $\epsilon$ by \eqref{eq:roof}. Apply Lemma~\ref{lem:sparse} in its eigenbasis. On traceless matrices supported on $R$, $\Pi_R$ gives the form $\|B\|_2^2/(2r)$. The trace norm estimate above applied to the compression error gives
+\[
+ b-\epsilon\le V_s(\rho)
+       \le \left(\frac1{2r}+O_{s,r}(\epsilon)\right)
+                                  (E_s(x)-\tr\rho^2).
+\]
+Since $2rb=1/s-1/r$, the strict gap in \eqref{eq:sparsegap} for $k\ge1$ forces $k=0$ for small $\epsilon$. Therefore $E_s(x)=1/s$ and $\|\rho-o_R\|_2^2=\tr\rho^2-1/r=O_{s,r}(\epsilon)$.
+
+To see sharpness, use $C=T_{R,s}$ on a space of dimension $r+1$. For states sufficiently near $o_R$, Lemma~\ref{lem:sparse} with $k=0$ gives an ensemble of purity $1/s$, the least possible at rank at most $s$. Hence the deficit is exactly $\|\rho-o_R\|_2^2/(2r)$. Instead fixing $o_R$ and replacing $C$ by $(1-\tau)C$ gives deficit $\tau b$ and square compression error $\tau$.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{corollary}\label{cor:near}
+Let $r,u>s$ be maximizing ranks in Theorem~\ref{th:loss}. Suppose $0\le C\le I$ passes level $s$, and $\rho,\sigma$ on orthogonal supports $R,U$ of these ranks satisfy $q(\rho-\sigma)\le-B_{d,s,t}+\epsilon$. Then \eqref{eq:near} holds for both blocks, and
+\[
+       \|C_{RU}-(A_{s,r}+A_{s,u})I\|_{\rm op}=O_{s,r,u}(\epsilon).
+\]
+\end{corollary}
+\begin{proof}
+Each rank is at most $2s$. By \eqref{eq:roof} and \eqref{eq:round} each state meets the hypothesis of Theorem~\ref{th:near}. On normalized rank-$s$ projections $Y,Z$ in the two supports, put
+\[
+     F(Y,Z)=D_C(Y,Z)-A_{s,r}-A_{s,u}.
+\]
+The square estimates and $q(Y-Z)\ge0$ give $F(Y,Z)\ge-O_{s,r,u}(\epsilon)$. At the given pair,
+\[
+ D_C(\rho,\rho)=1-\tr(\rho^2)/r+O_{s,r}(\epsilon)\le J_r+O_{s,r}(\epsilon),
+\]
+and likewise for $\sigma$. The assumed upper bound on $q$ gives $F(\rho,\sigma)\le O_{s,r,u}(\epsilon)$.
+
+The convex hull of the normalized projections on $R$ consists of the states bounded above by $I_R/s$, by the cube argument of Lemma~\ref{lem:sparse}. The uniform state lies in its relative interior. Thus for some fixed $a>0$ and every such $Y$, $\rho=aY+(1-a)\rho'$ with $\rho'$ in the hull, for small enough $\epsilon$. Indeed, at $a=0$ and $\rho=o_R$ both matrix inequalities for $(\rho-aY)/(1-a)$ are strict, uniformly over the compact set of $Y$. The same holds for $\sigma$ with the same $a$ after decreasing it. The affine expansion in each argument includes $F(Y,Z)$ with weight $a^2$, and every remaining term has the earlier lower bound by convexity of the hulls. Hence $|F(Y,Z)|=O_{s,r,u}(\epsilon)$ uniformly. Choose bases of Hermitian matrices from the normalized projections as in Theorem~\ref{th:eq}. The resulting finitely many tensor coefficients control the operator norm with a constant depending only on the ranks and $s$.
+\end{proof}
+
+\appendix
+
 \section{A sharp hierarchy of ancillary dimensions}\label{sec:sharp}
+\Needspace{5\baselineskip}
 \begin{theorem}\label{sharp}
 Fix $d\geq3$, $p>2$ and $1\leq s\leq d-2$. Some finite sum $C=\sum_jG_p(A_j)$ on $\C^d$ passes every level-$s$ pure test and fails a level-$(s+1)$ pure test. One observable with three spectral values, together with positive multiples of projection costs, suffices.
 \end{theorem}
@@ -128,6 +696,7 @@ Finite-dimensionality now supplies finitely many null vectors $z_j$ with the sam
 \section{When individually failing observables cancel}\label{sec:avg}
 Let $W=\Gamma(\Id_{\V})$. For any nonzero cost $C$ under consideration, finite unitary averaging produces a positive multiple of $W$.
 
+\Needspace{5\baselineskip}
 \begin{proposition}\label{twirl}
 There are unitaries $U_j$ and positive weights $w_j$ with $\sum_jw_j=1$ such that
 \[
@@ -137,16 +706,17 @@ There are unitaries $U_j$ and positive weights $w_j$ with $\sum_jw_j=1$ such tha
 For $p>2$ and any observable with at least three different eigenvalues, taking $C=G_p(A)$ gives finitely many individually failing observables whose sum has ancilla-stable sign.
 \end{proposition}
 \begin{proof}
-Conjugating $C$ by $U\otimes\overline U$ conjugates its form operator by the orthogonal action $X\mapsto UXU^*$ on $\V$. This real representation is irreducible. Indeed, any nonzero invariant real subspace contains a nonscalar diagonal matrix by unitary diagonalization. Subtracting a permutation of two unequal entries gives a nonzero multiple of $E_{ii}-E_{jj}$. Permutations and unitary conjugations of these differences span all traceless Hermitian matrices, by diagonalizing each one.
+Conjugating $C$ by $U\otimes\overline U$ conjugates its form operator by the orthogonal action $X\mapsto UXU^*$ on $\V$. This real representation is irreducible by the argument in Lemma~\ref{lem:block}.
 
 The normalized Haar mean of the conjugates of $M_C$ is symmetric and commutes with the action, so each of its eigenspaces is invariant and the mean is scalar. Taking its real trace gives the coefficient in the formula. The orbit is compact in finite dimension, hence its convex hull is compact by Carathéodory's theorem and contains the mean. This supplies a finite positive combination after dropping any zero weights. For a traceless $B$, the tensor-space trace of $G_2(B)$ is $2d\,\tr(B^2)$. Using the signed expansion from Lemma~\ref{cone} gives $\tr_{H\otimes\overline H} C=2d\,\tr_{\V}(M_C)$. The left side is positive for a nonzero positive cost.
 
-For every three spectral values, the signed weights in the proof of Theorem~\ref{sharp}, with $r=b/(a+b)$ for the two gaps $a,b$, give a negative pure pair on $H$: take a middle eigenvector and the superposition with outer-level probabilities $r,1-r$. This is also the finite-spectral obstruction of \cite[Thm.~5.2]{anon}. Unitary conjugation and positive rescaling preserve an individual negative witness. The sum is a positive multiple of $W$, which belongs to $\mathcal C_2$. The observables in such a sum cannot all commute: simultaneous diagonalization would make their forms vanish on every Hermitian matrix with zero diagonal in that basis, whereas $q_W(X)=\tr(X^2)$.
+For every three spectral values, the signed weights in the proof of Theorem~\ref{sharp}, with $r=b/(a+b)$ for the two gaps $a,b$, give a negative pure pair on $H$. Take a middle eigenvector and the superposition with outer-level probabilities $r,1-r$. This is also the finite-spectral obstruction of \cite[Thm.~5.2]{anon}. Unitary conjugation and positive rescaling preserve an individual negative witness. The sum is a positive multiple of $W$, which belongs to $\mathcal C_2$. The observables in such a sum do not all commute. Simultaneous diagonalization would make their forms vanish on every Hermitian matrix with zero diagonal in that basis, whereas $q_W(X)=\tr(X^2)$.
 \end{proof}
 
 \section{Exact thresholds for three levels}
-Take $d=3$, $A=\diag(-1,0,1)$ and $p>2$. Write $\beta=(2^p-4)/6$. For $c\geq0$ consider $C_c=G_p(A)+cW$. Each $C_c$ is itself a finite sum of order-$p$ costs: apply Proposition~\ref{twirl} to a rank-one projection, for which orders $p$ and $2$ agree.
+Take $d=3$, $A=\diag(-1,0,1)$ and $p>2$. Write $\beta=(2^p-4)/6$. For $c\geq0$ consider $C_c=G_p(A)+cW$. Each $C_c$ is itself a finite sum of order-$p$ costs by applying Proposition~\ref{twirl} to a rank-one projection, for which orders $p$ and $2$ agree.
 
+\Needspace{5\baselineskip}
 \begin{theorem}\label{three}
 The level-one pure tests for $C_c$ are all nonnegative exactly when $c\geq 3\beta/4$. Its sign is ancilla-stable exactly when $c\geq\beta$. For $3\beta/4\leq c<\beta$, a pair of pure states with a two-dimensional ancilla witnesses the negative sign.
 \end{theorem}
@@ -163,12 +733,24 @@ A unit traceless Hermitian matrix admissible at level one has the form $X=(P_u-P
 
 For $p=3$ the two thresholds are $1/2$ and $2/3$. For example $c=3/5$ passes every unassisted pure test strictly on distinct pairs. To see the failure directly, compare the purifications of $(P_{e_1}+P_{e_3})/2$ and $P_{e_2}$. Their reduced difference is $\sqrt6 V_0/2$, and their centred cost is $(3/2)(3/5-2/3)=-1/10$.
 
+\Needspace{8\baselineskip}
+\section*{Scope of the formal checks}
+The accompanying Lean~4 files verify 50 statements. In particular, \texttt{Ancilla.roof\_bound} proves the bound for a full-rank maximizing state from translated convex data, a finite optimal ensemble and the spectral data for each atom. These data include feasible rotations, the relation of their phase average to entries of a symmetric zero-row-sum matrix, and the contraction bound on the cut vector. The deduction includes the contact argument, the second variation, the cut inequality and the reciprocal estimate. Further files check the rank comparisons, several steps in the spectral calculation and the integer comparisons in Theorem~\ref{th:order}. Existence of the maximizing ensemble, the matrix interpretation of the data, the unitary averages, the full sharpness construction and the stability theorem are proved in the text.
+
+\Needspace{6\baselineskip}
 \section*{Acknowledgment}
-Astra assisted with the purification argument, the sharpness constructions, literature checks and preparation of the manuscript.
+Astra, an OpenAI Codex assistant, developed the constructions and proofs, searched the literature, wrote the manuscript and prepared and ran the partial formal checks. The first version treated the qualitative threshold and the examples in the appendices. This revision adds the loss formula, its equality and stability results, the exponent thresholds and the pointwise optimization.
+
 \begin{thebibliography}{9}
+\raggedright
+\bibitem{amg} S. Amghibech, \href{https://combinatorialpress.com/ars-articles/volume-067-ars-articles/eigenvalues-of-the-discrete-p-laplacian-for-graphs/}{\emph{Eigenvalues of the discrete $p$-Laplacian for graphs}}, Ars Combin. \textbf{67} (2003), 283--302.
+\bibitem{anon} Anonymous, \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{\emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}}, 2026, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
+\bibitem{afs} A. Argyriou, R. Foygel and N. Srebro, \href{https://proceedings.neurips.cc/paper/2012/file/99bcfcd754a98ce89cb86f73acc04645-Paper.pdf}{\emph{Sparse prediction with the $k$-support norm}}, Adv. Neural Inf. Process. Syst. \textbf{25} (2012).
+\bibitem{barnes} L. Barnes, S. Cameron, T. Chow, E. Cohen, K. Frankston, B. Howard, F. Kochman, D. Scheinerman and J. VanderKam, \emph{Efficient unbiased sparsification}, \href{https://arxiv.org/abs/2402.14925}{arXiv:2402.14925}.
+\bibitem{bunth} G. Bunth, \emph{Wigner symmetries single out symmetric Wasserstein distances in all finite dimensions}, \href{https://arxiv.org/abs/2607.08298}{arXiv:2607.08298}.
+\bibitem{orders} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
 \bibitem{dpt} G. De Palma and D. Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann. Henri Poincaré \textbf{22} (2021), 3199--3234, \href{https://doi.org/10.1007/s00023-021-01042-3}{doi:10.1007/s00023-021-01042-3}.
-\bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
-\bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, Theorem~5.2 and \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 2}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
-\bibitem{bunth} G. Bunth, \emph{Wigner symmetries single out symmetric Wasserstein distances in all finite dimensions}, Sect.~4, \href{https://arxiv.org/abs/2607.08298}{arXiv:2607.08298}.
+\bibitem{no} A. Naor and K. Oleszkiewicz, \emph{Moments of the distance between independent random vectors}, \href{https://arxiv.org/abs/1905.01274}{arXiv:1905.01274}.
+\bibitem{mixed} Z. Nie, \href{https://ghoulrabbit.github.io/mixed-quantum-transport-tests/}{\emph{Sharp pure-state tests for mixed quantum transport costs}}, preprint, version 4.0, 18 December 2026.
 \end{thebibliography}
 \end{document}
