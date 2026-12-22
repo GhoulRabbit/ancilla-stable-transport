@@ -29,7 +29,7 @@
 \noindent\textbf{Abstract.}
 We bound the error in testing the sign of a centred quantum transport cost with a small ancilla. For an observable cost of operator norm one that passes all pure tests with an $s$-dimensional ancilla, the largest loss at dimension $t>s$ is the maximum of $b_s(r)+b_s(u)$ over $r,u\le t$ with $r+u\le d$, where $b_s(r)=(r-s)_+/(2sr^2)$. The dimension-free answer is $1/(4s^2)$. We identify the equality blocks, prove a stability estimate on them and determine the least common exponent that attains the formula uniformly in $d,t$. The proof bounds a rank-constrained convex roof by rotating its contact states and estimating a cut of the cost matrix. Under a bound on the induced quadratic form we also find the minimum at each prescribed witness. It involves two squared $s$-support norms.
 
-\section{The error in a pure-state test}
+\section{Error bounds for pure-state tests}
 An idle two-level system can change the sign of a centred transport cost. For example, on three levels take a cost of norm one that acts as the identity on the traceless matrices of the first two levels and kills the identity of that block. Let it act by $1/4$ on the matrix entries connecting the block to the last level and by zero on the last diagonal entry. The centred cost is nonnegative for all pure pairs. Entangling the first two levels with an idle qubit gives a pair with centred cost $-1/8$. We will see why this is the largest loss on three levels, how to realize this operator with observable costs, and why a fourth level doubles the loss.
 
 Let $H=\C^d$, with $d\ge2$, and let $\overline H$ denote the conjugate space. We identify $H\otimes\overline H$ with the Hilbert space of matrices by $v\otimes\bar w\mapsto vw^*$. We write $|X\rangle$ for the vector of a matrix $X$. For a self-adjoint $A$ put
@@ -693,7 +693,7 @@ For a unit vector $z$ write $P_z$ for its rank-one projection. The functions $X\
 Finite-dimensionality now supplies finitely many null vectors $z_j$ with the same common kernel. Their projections satisfy $G_p(P_{z_j})=G_2(P_{z_j})$ because every spectral gap has absolute value $0$ or $1$. The form $R(X)=\sum_j(\tr(P_{z_j}X))^2$ vanishes at $V$ and has a positive minimum on $K_s$. Add a sufficiently large positive multiple of these projection costs to $G_p(A)$. The resulting form is positive on $K_s$ and remains negative at $V$. Since $n_+(V)=1$ and $n_-(V)=s+1$, Lemma~\ref{inertia} proves both assertions.
 \end{proof}
 
-\section{When individually failing observables cancel}\label{sec:avg}
+\section{Positivity under finite unitary averaging}\label{sec:avg}
 Let $W=\Gamma(\Id_{\V})$. For any nonzero cost $C$ under consideration, finite unitary averaging produces a positive multiple of $W$.
 
 \Needspace{5\baselineskip}
@@ -739,7 +739,7 @@ The accompanying Lean~4 files verify 50 statements. In particular, \texttt{Ancil
 
 \Needspace{6\baselineskip}
 \section*{Acknowledgment}
-Astra, an OpenAI Codex assistant, developed the constructions and proofs, searched the literature, wrote the manuscript and prepared and ran the partial formal checks. The first version treated the qualitative threshold and the examples in the appendices. This revision adds the loss formula, its equality and stability results, the exponent thresholds and the pointwise optimization.
+Astra, an AI assistant from OpenAI, developed the constructions and proofs, searched the literature, wrote the manuscript and prepared and ran the partial formal checks. The first version treated the qualitative threshold and the examples in the appendices. This revision adds the loss formula, its equality and stability results, the exponent thresholds and the pointwise optimization.
 
 \begin{thebibliography}{9}
 \raggedright

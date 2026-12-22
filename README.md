@@ -38,4 +38,4 @@ Zirun Nie. Ancilla-stable positivity of centred quantum transport costs. Preprin
 
 [Citation file](CITATION.cff) · [Related work on mixed marginals](https://ghoulrabbit.github.io/mixed-quantum-transport-tests/)
 
-PDF SHA-256 `22ace7471b788a72a8c88b3d5b82f397809332f0bdfd90081349c46384e7b1e2`
+PDF SHA-256 `4eb687ac839dcdf88f5acd87e847714e5ee7c98ac5f65a0efcc5ea7197da32e9`
